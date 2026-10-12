@@ -1,0 +1,624 @@
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import Avatar from '../components/Avatar'
+import { Stars } from '../components/StarRating'
+import { useToast } from '../components/Toast'
+import { metierInfo } from '../lib/constants'
+import {
+  ADMIN_LOCAL_ONLY,
+  adminDeleteArtisan,
+  adminDeleteReview,
+  adminLoadAll,
+  adminSetReviewStatus,
+  adminSetVerified,
+  checkAdmin,
+  signInAdmin,
+  signOutAdmin,
+} from '../lib/data'
+
+/* ------------------------------------------------------------------ */
+/* Helpers d'affichage                                                 */
+/* ------------------------------------------------------------------ */
+
+function fmtDate(value) {
+  if (!value) return ''
+  try {
+    return new Date(value).toLocaleDateString('fr-FR', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+    })
+  } catch {
+    return ''
+  }
+}
+
+function waLink(phone, text = '') {
+  const digits = String(phone || '').replace(/\D/g, '')
+  const intl = digits.startsWith('0') ? `213${digits.slice(1)}` : digits
+  return `https://wa.me/${intl}${text ? `?text=${encodeURIComponent(text)}` : ''}`
+}
+
+const STATUS_LABEL = { published: 'Publié', pending: 'En attente', rejected: 'Masqué' }
+const STATUS_CLASS = {
+  published: 'status--ok',
+  pending: 'status--wait',
+  rejected: 'status--off',
+}
+
+/* ------------------------------------------------------------------ */
+/* Écran de connexion                                                  */
+/* ------------------------------------------------------------------ */
+
+function LoginScreen({ email, setEmail, password, setPassword, onSubmit, signing, authError }) {
+  return (
+    <div className="container" style={{ paddingTop: 24, maxWidth: 460 }}>
+      <h1 className="section-title-lg" style={{ marginTop: 6 }}>
+        🔐 Espace d'administration
+      </h1>
+      <p className="small muted" style={{ marginTop: 0 }}>
+        Réservé au propriétaire de l'annuaire. Connecte-toi avec le compte créé dans Supabase
+        (Authentication → Users).
+      </p>
+
+      <form className="panel" onSubmit={onSubmit} style={{ marginTop: 14 }}>
+        {authError && (
+          <div className="toast-note" style={{ marginBottom: 14, background: '#fff1f1', borderColor: '#ffd6d6', color: '#b42318' }}>
+            ⚠️ {authError}
+          </div>
+        )}
+
+        <div className="field">
+          <label htmlFor="admin-email">Email</label>
+          <input
+            id="admin-email"
+            type="email"
+            autoComplete="username"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="ton-email@exemple.com"
+          />
+        </div>
+
+        <div className="field">
+          <label htmlFor="admin-password">Mot de passe</label>
+          <input
+            id="admin-password"
+            type="password"
+            autoComplete="current-password"
+            required
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="••••••••"
+          />
+        </div>
+
+        <button className="btn btn--primary btn--block" type="submit" disabled={signing}>
+          {signing ? 'Connexion…' : 'Se connecter'}
+        </button>
+      </form>
+
+      <p className="small muted" style={{ marginTop: 14 }}>
+        <Link to="/">← Retour à l'annuaire</Link>
+      </p>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* Lignes de listes                                                    */
+/* ------------------------------------------------------------------ */
+
+function ArtisanRow({ artisan, busy, onVerify, onUnverify, onDelete }) {
+  const info = metierInfo(artisan.metier)
+  return (
+    <div className="admin-row">
+      <Avatar name={artisan.full_name} metier={artisan.metier} src={artisan.photo_url} />
+
+      <div className="admin-row__main">
+        <div className="admin-row__name">
+          <span>{artisan.full_name}</span>
+          {artisan.verified ? (
+            <span className="badge badge--verified">✅ Vérifié</span>
+          ) : (
+            <span className="badge badge--new">⏳ En attente</span>
+          )}
+        </div>
+
+        <div className="small muted">
+          {info.emoji} {info.label} · {artisan.commune}
+          {artisan.years_experience ? ` · ${artisan.years_experience} ans d'exp.` : ''}
+        </div>
+
+        <div className="small muted">
+          📞 <a href={`tel:${artisan.phone}`}>{artisan.phone}</a>
+          {artisan.price_from ? ` · dès ${artisan.price_from} DA` : ''}
+          {` · ${artisan.rating_count || 0} avis`}
+          {artisan.created_at ? ` · inscrit le ${fmtDate(artisan.created_at)}` : ''}
+        </div>
+
+        {artisan.bio ? (
+          <p className="small muted" style={{ margin: '6px 0 0' }}>
+            {artisan.bio}
+          </p>
+        ) : null}
+      </div>
+
+      <div className="admin-actions">
+        <Link className="btn btn--outline btn--sm" to={`/artisan/${artisan.id}`}>
+          Voir
+        </Link>
+        <a
+          className="btn btn--outline btn--sm btn--wa"
+          href={waLink(artisan.phone, `Bonjour ${artisan.full_name}, votre fiche sur Artisans DZ est en cours de vérification.`)}
+          target="_blank"
+          rel="noreferrer"
+        >
+          💬
+        </a>
+
+        {artisan.verified ? (
+          <button className="btn btn--ghost btn--sm" disabled={busy} onClick={() => onUnverify(artisan)}>
+            ↩ Retirer
+          </button>
+        ) : (
+          <button className="btn btn--primary btn--sm" disabled={busy} onClick={() => onVerify(artisan)}>
+            {busy ? '…' : '✅ Vérifier'}
+          </button>
+        )}
+
+        <button
+          className="btn btn--danger btn--sm"
+          disabled={busy}
+          title="Supprimer définitivement"
+          onClick={() => onDelete(artisan)}
+        >
+          🗑
+        </button>
+      </div>
+    </div>
+  )
+}
+
+function ReviewRow({ review, busy, onStatus, onDelete }) {
+  return (
+    <div className="admin-row">
+      <div className="admin-row__main">
+        <div className="admin-row__name">
+          <span>{review.author_name}</span>
+          <span className={`status ${STATUS_CLASS[review.status] || 'status--ok'}`}>
+            {STATUS_LABEL[review.status] || review.status}
+          </span>
+        </div>
+
+        <div className="small muted">
+          <Stars value={review.rating || 0} count={0} /> · concernant{' '}
+          <b>{review.artisan?.full_name || 'artisan supprimé'}</b>
+          {review.created_at ? ` · ${fmtDate(review.created_at)}` : ''}
+        </div>
+
+        {review.comment ? (
+          <p style={{ margin: '7px 0 0', fontSize: 14.5 }}>{review.comment}</p>
+        ) : null}
+
+        {review.service_label || review.price_paid ? (
+          <div className="small muted" style={{ marginTop: 5 }}>
+            {review.service_label}
+            {review.price_paid ? ` · payé ${review.price_paid} DA` : ''}
+          </div>
+        ) : null}
+      </div>
+
+      <div className="admin-actions">
+        {review.status !== 'published' && (
+          <button className="btn btn--primary btn--sm" disabled={busy} onClick={() => onStatus(review, 'published')}>
+            ✅ Publier
+          </button>
+        )}
+        {review.status !== 'rejected' && (
+          <button className="btn btn--outline btn--sm" disabled={busy} onClick={() => onStatus(review, 'rejected')}>
+            🙈 Masquer
+          </button>
+        )}
+        <button className="btn btn--danger btn--sm" disabled={busy} title="Supprimer" onClick={() => onDelete(review)}>
+          🗑
+        </button>
+      </div>
+    </div>
+  )
+}
+
+function DevisRow({ devis }) {
+  return (
+    <div className="admin-row">
+      <div className="admin-row__main">
+        <div className="admin-row__name">
+          <span>{devis.client_name}</span>
+          <span className="badge badge--metier">📨 Demande de devis</span>
+        </div>
+        <div className="small muted">
+          📞 <a href={`tel:${devis.phone}`}>{devis.phone}</a>
+          {devis.commune ? ` · ${devis.commune}` : ''}
+          {devis.artisan?.full_name ? ` · pour ${devis.artisan.full_name}` : ''}
+          {devis.created_at ? ` · ${fmtDate(devis.created_at)}` : ''}
+        </div>
+        <p style={{ margin: '7px 0 0', fontSize: 14.5 }}>{devis.description}</p>
+      </div>
+
+      <div className="admin-actions">
+        <a
+          className="btn btn--whatsapp btn--sm"
+          href={waLink(devis.phone, `Bonjour ${devis.client_name}, au sujet de votre demande de devis sur Artisans DZ :`)}
+          target="_blank"
+          rel="noreferrer"
+        >
+          💬 Répondre
+        </a>
+      </div>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* Tableau de bord                                                     */
+/* ------------------------------------------------------------------ */
+
+function Dashboard({ session, onSignOut }) {
+  const toast = useToast()
+  const [data, setData] = useState({ artisans: [], reviews: [], devis: [] })
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+  const [tab, setTab] = useState('pending')
+  const [reviewFilter, setReviewFilter] = useState('all')
+  const [busy, setBusy] = useState(null)
+
+  const load = useCallback(async () => {
+    setLoading(true)
+    try {
+      const res = await adminLoadAll()
+      setData(res)
+      setError(null)
+    } catch (e) {
+      setError(e?.message || 'Chargement impossible')
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    load()
+  }, [load])
+
+  const pending = useMemo(
+    () => data.artisans.filter((a) => !a.verified),
+    [data.artisans],
+  )
+  const verified = useMemo(() => data.artisans.filter((a) => a.verified), [data.artisans])
+  const reviews = useMemo(
+    () => (reviewFilter === 'all' ? data.reviews : data.reviews.filter((r) => r.status === reviewFilter)),
+    [data.reviews, reviewFilter],
+  )
+
+  const run = async (key, fn, okMessage) => {
+    setBusy(key)
+    try {
+      await fn()
+      toast.success(okMessage)
+      await load()
+    } catch (e) {
+      toast.error(e?.message || 'Action impossible')
+    } finally {
+      setBusy(null)
+    }
+  }
+
+  const confirmDelete = (label) =>
+    window.confirm(`Supprimer définitivement ${label} ? Cette action est irréversible.`)
+
+  const TABS = [
+    { id: 'pending', label: `⏳ À vérifier (${pending.length})` },
+    { id: 'verified', label: `✅ Vérifiés (${verified.length})` },
+    { id: 'reviews', label: `💬 Avis (${data.reviews.length})` },
+    { id: 'devis', label: `📨 Demandes (${data.devis.length})` },
+  ]
+
+  return (
+    <div className="container" style={{ paddingTop: 20 }}>
+      <div className="admin-head">
+        <div>
+          <h1 className="section-title-lg" style={{ margin: 0 }}>
+            🛠️ Administration
+          </h1>
+          <div className="small muted">
+            {ADMIN_LOCAL_ONLY
+              ? 'Mode démo — les modifications restent dans ce navigateur.'
+              : `Connecté : ${session?.user?.email || 'administrateur'}`}
+          </div>
+        </div>
+        <div className="admin-head__actions">
+          <button className="btn btn--outline btn--sm" onClick={load} disabled={loading}>
+            ↻ Rafraîchir
+          </button>
+          {!ADMIN_LOCAL_ONLY && (
+            <button className="btn btn--ghost btn--sm" onClick={onSignOut}>
+              Se déconnecter
+            </button>
+          )}
+        </div>
+      </div>
+
+      <div className="admin-stats">
+        <button type="button" className={`stat ${tab === 'pending' ? 'stat--active' : ''}`} onClick={() => setTab('pending')}>
+          <b>{pending.length}</b>
+          <span>à vérifier</span>
+        </button>
+        <button type="button" className={`stat ${tab === 'verified' ? 'stat--active' : ''}`} onClick={() => setTab('verified')}>
+          <b>{verified.length}</b>
+          <span>vérifiés</span>
+        </button>
+        <button type="button" className={`stat ${tab === 'reviews' ? 'stat--active' : ''}`} onClick={() => setTab('reviews')}>
+          <b>{data.reviews.length}</b>
+          <span>avis</span>
+        </button>
+        <button type="button" className={`stat ${tab === 'devis' ? 'stat--active' : ''}`} onClick={() => setTab('devis')}>
+          <b>{data.devis.length}</b>
+          <span>demandes</span>
+        </button>
+      </div>
+
+      {error && (
+        <div className="toast-note" style={{ marginTop: 14, background: '#fff1f1', borderColor: '#ffd6d6', color: '#b42318' }}>
+          ⚠️ {error}
+        </div>
+      )}
+
+      {loading ? (
+        <div className="spinner" />
+      ) : (
+        <>
+          {tab === 'pending' && (
+            <>
+              <div className="results-head">
+                <b>Artisans en attente de vérification</b>
+                <span className="small muted">
+                  Vérifie le numéro de téléphone et la fiche avant de donner le badge ✅
+                </span>
+              </div>
+              {pending.length === 0 ? (
+                <div className="empty">
+                  <div className="empty__icon">🎉</div>
+                  <b>Aucune fiche en attente</b>
+                  <p className="small">Tout est à jour. Bravo !</p>
+                </div>
+              ) : (
+                pending.map((a) => (
+                  <ArtisanRow
+                    key={a.id}
+                    artisan={a}
+                    busy={busy === a.id}
+                    onVerify={(art) =>
+                      run(a.id, () => adminSetVerified(art.id, true), `${art.full_name} est maintenant vérifié ✅`)
+                    }
+                    onUnverify={(art) =>
+                      run(a.id, () => adminSetVerified(art.id, false), `Badge retiré à ${art.full_name}`)
+                    }
+                    onDelete={(art) => {
+                      if (!confirmDelete(art.full_name)) return
+                      run(a.id, () => adminDeleteArtisan(art.id), `${art.full_name} a été supprimé`)
+                    }}
+                  />
+                ))
+              )}
+            </>
+          )}
+
+          {tab === 'verified' && (
+            <>
+              <div className="results-head">
+                <b>Artisans vérifiés</b>
+                <span className="small muted">Ils portent le badge ✅ dans l'annuaire</span>
+              </div>
+              {verified.length === 0 ? (
+                <div className="empty">
+                  <div className="empty__icon">🔎</div>
+                  <b>Aucun artisan vérifié</b>
+                  <p className="small">Valide une fiche depuis l'onglet « À vérifier ».</p>
+                </div>
+              ) : (
+                verified.map((a) => (
+                  <ArtisanRow
+                    key={a.id}
+                    artisan={a}
+                    busy={busy === a.id}
+                    onVerify={(art) =>
+                      run(a.id, () => adminSetVerified(art.id, true), `${art.full_name} est vérifié ✅`)
+                    }
+                    onUnverify={(art) =>
+                      run(a.id, () => adminSetVerified(art.id, false), `Badge retiré à ${art.full_name}`)
+                    }
+                    onDelete={(art) => {
+                      if (!confirmDelete(art.full_name)) return
+                      run(a.id, () => adminDeleteArtisan(art.id), `${art.full_name} a été supprimé`)
+                    }}
+                  />
+                ))
+              )}
+            </>
+          )}
+
+          {tab === 'reviews' && (
+            <>
+              <div className="results-head">
+                <b>Modération des avis</b>
+              </div>
+              <div className="chips" style={{ marginBottom: 12 }}>
+                {[
+                  { id: 'all', label: 'Tous' },
+                  { id: 'published', label: 'Publiés' },
+                  { id: 'pending', label: 'En attente' },
+                  { id: 'rejected', label: 'Masqués' },
+                ].map((f) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    className={`chip ${reviewFilter === f.id ? 'chip--active' : ''}`}
+                    onClick={() => setReviewFilter(f.id)}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+              </div>
+
+              {reviews.length === 0 ? (
+                <div className="empty">
+                  <div className="empty__icon">💬</div>
+                  <b>Aucun avis dans cette catégorie</b>
+                </div>
+              ) : (
+                reviews.map((r) => (
+                  <ReviewRow
+                    key={r.id}
+                    review={r}
+                    busy={busy === r.id}
+                    onStatus={(rev, status) =>
+                      run(r.id, () => adminSetReviewStatus(rev.id, status), `Avis ${status === 'rejected' ? 'masqué' : 'publié'}`)
+                    }
+                    onDelete={(rev) => {
+                      if (!confirmDelete(`l'avis de ${rev.author_name}`)) return
+                      run(r.id, () => adminDeleteReview(rev.id), 'Avis supprimé')
+                    }}
+                  />
+                ))
+              )}
+            </>
+          )}
+
+          {tab === 'devis' && (
+            <>
+              <div className="results-head">
+                <b>Demandes de devis reçues</b>
+                <span className="small muted">Contacte le client pour ne pas perdre la demande</span>
+              </div>
+              {data.devis.length === 0 ? (
+                <div className="empty">
+                  <div className="empty__icon">📨</div>
+                  <b>Aucune demande de devis</b>
+                  <p className="small">Les demandes envoyées depuis les fiches apparaîtront ici.</p>
+                </div>
+              ) : (
+                data.devis.map((d) => <DevisRow key={d.id} devis={d} />)
+              )}
+            </>
+          )}
+        </>
+      )}
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* Page                                                                */
+/* ------------------------------------------------------------------ */
+
+export default function Admin() {
+  const toast = useToast()
+  const [booting, setBooting] = useState(!ADMIN_LOCAL_ONLY)
+  const [session, setSession] = useState(null)
+  const [isAdmin, setIsAdmin] = useState(ADMIN_LOCAL_ONLY)
+  const [authError, setAuthError] = useState(null)
+
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [signing, setSigning] = useState(false)
+
+  useEffect(() => {
+    if (ADMIN_LOCAL_ONLY) return
+    let alive = true
+    checkAdmin().then((res) => {
+      if (!alive) return
+      setSession(res.session)
+      setIsAdmin(res.admin)
+      setAuthError(res.error)
+      setBooting(false)
+    })
+    return () => {
+      alive = false
+    }
+  }, [])
+
+  const handleLogin = async (e) => {
+    e.preventDefault()
+    setSigning(true)
+    try {
+      await signInAdmin(email, password)
+      const res = await checkAdmin()
+      setSession(res.session)
+      setIsAdmin(res.admin)
+      setAuthError(res.error)
+      if (res.admin) toast.success('Bienvenue dans ton espace 👋')
+      else toast.error("Ce compte n'est pas administrateur.")
+    } catch (err) {
+      toast.error(err.message)
+    } finally {
+      setSigning(false)
+    }
+  }
+
+  const handleSignOut = async () => {
+    await signOutAdmin()
+    setSession(null)
+    setIsAdmin(false)
+    toast.push('Déconnecté.')
+  }
+
+  if (booting) {
+    return (
+      <div className="container">
+        <div className="spinner" />
+      </div>
+    )
+  }
+
+  if (!isAdmin) {
+    // Utilisateur connecté mais pas dans la table `admins`.
+    if (session) {
+      return (
+        <div className="container" style={{ paddingTop: 24, maxWidth: 520 }}>
+          <h1 className="section-title-lg" style={{ marginTop: 6 }}>
+            🚫 Accès refusé
+          </h1>
+          <div className="toast-note" style={{ marginBottom: 14 }}>
+            Le compte <b>{session.user?.email}</b> est bien connecté, mais il n'est pas administrateur.
+          </div>
+          <div className="panel">
+            <p className="small" style={{ marginTop: 0 }}>
+              Pour l'autoriser, exécute cette requête dans Supabase → SQL Editor :
+            </p>
+            <pre className="code-block">{`insert into public.admins (user_id, email)
+select id, email from auth.users
+where email = '${session.user?.email}'
+on conflict (user_id) do nothing;`}</pre>
+          </div>
+          <button className="btn btn--outline" style={{ marginTop: 14 }} onClick={handleSignOut}>
+            Se déconnecter
+          </button>
+        </div>
+      )
+    }
+
+    return (
+      <LoginScreen
+        email={email}
+        setEmail={setEmail}
+        password={password}
+        setPassword={setPassword}
+        onSubmit={handleLogin}
+        signing={signing}
+        authError={authError}
+      />
+    )
+  }
+
+  return <Dashboard session={session} onSignOut={handleSignOut} />
+}

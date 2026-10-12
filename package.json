@@ -1,0 +1,27 @@
+{
+  "name": "artisan-dz",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Annuaire d'artisans verifies en Algerie (plombier, electricien, peintre, macon) avec avis et tarifs indicatifs.",
+  "scripts": {
+    "dev": "vite",
+    "dev:demo": "vite --mode demo",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "icons": "node scripts/gen-icons.mjs",
+    "sql:seed": "node scripts/gen-seed-sql.mjs",
+    "sql:setup": "node scripts/gen-setup-sql.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.2",
+    "vite": "^5.4.8",
+    "vite-plugin-pwa": "^0.20.5"
+  }
+}
