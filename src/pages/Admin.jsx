@@ -556,8 +556,14 @@ export default function Admin() {
       setSession(res.session)
       setIsAdmin(res.admin)
       setAuthError(res.error)
-      if (res.admin) toast.success('Bienvenue dans ton espace 👋')
-      else toast.error("Ce compte n'est pas administrateur.")
+      if (res.error) {
+        // Ex. : la table `admins` n'a pas encore été créée → on montre la vraie cause.
+        toast.error(res.error)
+      } else if (res.admin) {
+        toast.success('Bienvenue dans ton espace 👋')
+      } else {
+        toast.error("Ce compte n'est pas administrateur.")
+      }
     } catch (err) {
       toast.error(err.message)
     } finally {
