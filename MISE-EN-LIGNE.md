@@ -225,6 +225,7 @@ on conflict (user_id) do nothing;
 | « Ce compte n'est pas encore confirmé » | *Auto Confirm User* non coché | Authentication → Users → ouvre l'utilisateur → **Confirm email** |
 | « Ce compte n'est pas administrateur » | D.2 pas exécuté (ou email différent) | refais D.2 avec **le même** email |
 | « La table des administrateurs n'existe pas » | `admin.sql` pas exécuté | exécute `supabase/admin.sql` |
+| Pastille rouge **« unrestricted »** sur `artisans_with_ratings` (Table Editor) | vue créée avant le correctif : une vue contourne la RLS par défaut | exécute `supabase/security.sql` |
 
 ---
 

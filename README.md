@@ -58,6 +58,10 @@ npm run preview   # teste le build sur http://localhost:4173
    - `supabase/seed.sql` (les 12 artisans de démo, à sauter si tu veux une base vide)
 
    *(ou plus simple : `supabase/setup.sql` seul, qui contient les trois)*
+
+   > **Base déjà installée avant le 13/10/2026 ?** Exécute une fois `supabase/security.sql`
+   > (une ligne) : sans ça, Supabase signale la vue `artisans_with_ratings` en rouge
+   > « unrestricted », car une vue contourne la RLS par défaut.
 3. Dans **Project Settings → API**, copie `Project URL` et la clé `anon public`.
 4. À la racine du projet, crée un fichier `.env` :
 
@@ -142,6 +146,7 @@ artisan-dz/
 └── supabase/
     ├── schema.sql         # tables, vue, RLS
     ├── admin.sql          # administrateurs, politique is_admin(), RLS admin
+    ├── security.sql       # correctif : vues en security_invoker (bases déjà installées)
     ├── setup.sql          # INSTALLATION COMPLETE (généré, un seul copier-coller)
     └── seed.sql           # jeu de données de démonstration
 ```

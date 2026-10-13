@@ -91,8 +91,14 @@ create index if not exists devis_artisan_idx    on public.devis_requests (artisa
 
 -- ---------------------------------------------------------------------------
 -- Vue : artisans + note moyenne + nombre d'avis + prix de départ
+--
+-- security_invoker = true : sans cette option, une vue Postgres s'exécute avec
+-- les droits de son propriétaire et CONTOURNE la RLS des tables sous-jacentes
+-- (Supabase l'affiche alors en rouge : « unrestricted »). Avec l'option, la vue
+-- respecte les policies de `artisans`, `services` et `reviews` de l'appelant.
 -- ---------------------------------------------------------------------------
-create or replace view public.artisans_with_ratings as
+create or replace view public.artisans_with_ratings
+with (security_invoker = true) as
 select
   a.*,
   coalesce(r.rating_avg, 0)::numeric(3, 2) as rating_avg,
