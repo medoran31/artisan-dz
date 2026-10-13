@@ -11,11 +11,11 @@ export const WILAYA = 'Oran'
 // d'une fiche (artisan qui veut être retiré, client qui signale une erreur).
 // ⚠️ À REMPLIR avec ton numéro WhatsApp, ex : '0550 12 34 56'
 // Laisse la chaîne vide pour masquer le lien (le texte d'information reste).
-export const CONTACT_PHONE = ''
+export const CONTACT_PHONE = '0771 33 17 92'
 
 // Numéro WhatsApp personnel de l'admin, utilisé dans l'espace d'administration.
 // (facultatif — laisse vide si tu n'en as pas besoin)
-export const ADMIN_WHATSAPP = ''
+export const ADMIN_WHATSAPP = '0771 33 17 92'
 
 // Les 26 communes de la wilaya d'Oran.
 export const COMMUNES = [
