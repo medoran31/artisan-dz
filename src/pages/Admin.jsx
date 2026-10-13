@@ -67,6 +67,14 @@ function LoginScreen({ email, setEmail, password, setPassword, onSubmit, signing
         {authError && (
           <div className="toast-note" style={{ marginBottom: 14, background: '#fff1f1', borderColor: '#ffd6d6', color: '#b42318' }}>
             ⚠️ {authError}
+            {authError.includes('incorrect') && email ? (
+              <div className="small" style={{ marginTop: 8, color: '#7a271a' }}>
+                Email utilisé : <b>{email.trim()}</b>
+                <br />
+                Vérifie qu'il n'y a pas d'<b>espace</b> ni de <b>majuscule</b> ajoutés
+                automatiquement, et que le mot de passe est bien celui noté.
+              </div>
+            ) : null}
           </div>
         )}
 
@@ -75,7 +83,11 @@ function LoginScreen({ email, setEmail, password, setPassword, onSubmit, signing
           <input
             id="admin-email"
             type="email"
+            inputMode="email"
             autoComplete="username"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -89,6 +101,9 @@ function LoginScreen({ email, setEmail, password, setPassword, onSubmit, signing
             id="admin-password"
             type="password"
             autoComplete="current-password"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}

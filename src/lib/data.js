@@ -387,7 +387,12 @@ export async function getSession() {
 
 export async function signInAdmin(email, password) {
   if (!supabase) throw new Error("La connexion n'est disponible qu'avec Supabase configuré.")
-  const { data, error } = await supabase.auth.signInWithPassword({ email, password })
+  // L'email peut arriver avec un espace ajouté par le clavier du téléphone :
+  // Supabase le refuserait (« Email ou mot de passe incorrect »). On le nettoie.
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email: String(email || '').trim().toLowerCase(),
+    password,
+  })
   if (error) throw new Error(authError(error.message))
   return data.session
 }
