@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
+import { CITY } from './src/lib/constants.js'
 
 // base: './' => le build fonctionne aussi bien a la racine d'un domaine
 // que dans un sous-dossier (GitHub Pages, Netlify, Vercel...).
@@ -14,8 +15,7 @@ export default defineConfig({
       manifest: {
         name: "Artisans DZ — annuaire d'artisans vérifiés",
         short_name: 'Artisans DZ',
-        description:
-          "Trouvez un plombier, électricien, peintre ou maçon vérifié près de chez vous en Algérie.",
+        description: `Trouvez un plombier, électricien, peintre ou maçon vérifié près de chez vous à ${CITY}.`,
         lang: 'fr',
         dir: 'ltr',
         theme_color: '#0f8a5f',

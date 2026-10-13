@@ -35,7 +35,7 @@ npm run dev
 ```
 
 Ouvre l'adresse affichée (http://localhost:5173). L'app démarre en **mode démo** avec 12 artisans
-fictifs d'Alger, 44 prestations et 41 avis.
+fictifs d'Oran, 44 prestations et 41 avis.
 
 > Le numéro affiché en haut confirme : 🧪 *Mode démo* ou 🟢 *Connecté à Supabase*.
 
@@ -133,8 +133,8 @@ artisan-dz/
 │   ├── lib/
 │   │   ├── data.js        # couche de données (bascule démo <-> Supabase)
 │   │   ├── supabase.js    # client Supabase (optionnel)
-│   │   ├── seed.js        # 12 artisans fictifs d'Alger (source unique)
-│   │   ├── constants.js   # métiers, couleurs
+│   │   ├── seed.js        # 12 artisans fictifs d'Oran (source unique)
+│   │   ├── constants.js   # ville (CITY/COMMUNES), métiers, couleurs
 │   │   └── format.js      # prix (DA), dates, WhatsApp, initiales
 │   ├── components/        # Header, ArtisanCard, Stars, Badges, Toasts…
 │   │                       # + ArtisanForm (formulaire partagé public / admin)

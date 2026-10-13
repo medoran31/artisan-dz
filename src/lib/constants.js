@@ -1,3 +1,42 @@
+/* ------------------------------------------------------------------ */
+/* Ville de lancement — UNE SEULE SOURCE DE VÉRITÉ                     */
+/* Pour viser une autre ville plus tard : change CITY et COMMUNES ici. */
+/* (le jeu de données de démo se trouve dans src/lib/seed.js)           */
+/* ------------------------------------------------------------------ */
+
+export const CITY = 'Oran'
+export const WILAYA = 'Oran'
+
+// Les 26 communes de la wilaya d'Oran.
+export const COMMUNES = [
+  'Aïn El Bia',
+  'Aïn El Kerma',
+  'Aïn El Turk',
+  'Arzew',
+  'Ben Freha',
+  'Bethioua',
+  'Bir El Djir',
+  'Boufatis',
+  'Bousfer',
+  'Boutlelis',
+  'El Ançor',
+  'El Braya',
+  'El Kerma',
+  'Es Senia',
+  'Gdyel',
+  'Hassi Ben Okba',
+  'Hassi Bounif',
+  'Hassi Mefsoukh',
+  'Marsat El Hadjadj',
+  'Mers El Kébir',
+  'Misserghin',
+  'Oran',
+  'Oued Tlelat',
+  'Sidi Benyebka',
+  'Sidi Chami',
+  'Tafraoui',
+]
+
 // Métiers proposés + couleurs/icônes associées.
 export const METIERS = [
   {

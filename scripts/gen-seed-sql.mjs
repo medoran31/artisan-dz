@@ -26,7 +26,7 @@ const b = (v) => (v ? 'true' : 'false')
 
 const lines = [
   '-- ---------------------------------------------------------------------------',
-  '-- Artisans DZ : jeu de donnees de demonstration (artisans FICTIFS, Alger)',
+  '-- Artisans DZ : jeu de donnees de demonstration (artisans FICTIFS, Oran)',
   '-- Genere automatiquement par scripts/gen-seed-sql.mjs — ne pas editer a la main.',
   '-- A executer APRÈS supabase/schema.sql',
   '-- ---------------------------------------------------------------------------',

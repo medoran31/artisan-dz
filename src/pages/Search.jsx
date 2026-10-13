@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import ArtisanCard from '../components/ArtisanCard'
-import { METIERS } from '../lib/constants'
-import { ALGER_COMMUNES, getArtisans } from '../lib/data'
+import { CITY, COMMUNES, METIERS } from '../lib/constants'
+import { getArtisans } from '../lib/data'
 
 export default function Search() {
   const [params, setParams] = useSearchParams()
@@ -107,8 +107,8 @@ export default function Search() {
               value={filters.commune}
               onChange={(e) => update({ commune: e.target.value })}
             >
-              <option value="">Toute la wilaya d'Alger</option>
-              {ALGER_COMMUNES.map((c) => (
+              <option value="">Toute la wilaya d'{CITY}</option>
+              {COMMUNES.map((c) => (
                 <option key={c} value={c}>
                   {c}
                 </option>

@@ -47,7 +47,7 @@
 **Résultat attendu :** `Success. No rows returned`
 
 C'est fini : les tables, la sécurité, **l'espace d'administration** et les **12 artisans de démo
-d'Alger** sont installés.
+d'Oran** sont installés.
 
 > 💡 `setup.sql` = le schéma (tables, vue, sécurité) **+** l'espace admin **+** les données de démo.
 > C'est un seul copier-coller exprès. Si tu préfères une base **vide** (sans les artisans fictifs),

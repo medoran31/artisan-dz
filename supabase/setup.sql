@@ -33,7 +33,7 @@ create table if not exists public.artisans (
   metier           metier not null,
   phone            text not null,
   whatsapp         text,
-  wilaya           text not null default 'Alger',
+  wilaya           text not null default 'Oran',
   commune          text not null,
   quartiers        text default '',
   bio              text default '',
@@ -274,24 +274,24 @@ grant select on public.devis_requests to authenticated;
 -- ---------------------------------------------------------------------------
 
 -- ---------------------------------------------------------------------------
--- Artisans DZ : jeu de donnees de demonstration (artisans FICTIFS, Alger)
+-- Artisans DZ : jeu de donnees de demonstration (artisans FICTIFS, Oran)
 -- Genere automatiquement par scripts/gen-seed-sql.mjs — ne pas editer a la main.
 -- A executer APRÈS supabase/schema.sql
 -- ---------------------------------------------------------------------------
 
 insert into public.artisans (id, full_name, metier, phone, whatsapp, wilaya, commune, quartiers, bio, years_experience, verified, created_at) values
-  ('697405a2-4554-5fd5-8528-b4d0126ef34c', 'Karim Benali', 'plombier'::metier, '0550 00 00 01', '0550000001', 'Alger', 'Bab Ezzouar', 'Bab Ezzouar, Bordj El Kiffan, Mohammadia', 'Plombier depuis 12 ans, spécialisé dans la recherche de fuites et les chauffe-eau. Intervention rapide 7j/7 dans l''est d''Alger.', 12, true, '2024-03-11T09:00:00Z'),
-  ('0f151e69-87a5-5b3f-bdf5-d435444d64bb', 'Mourad Haddad', 'electricien'::metier, '0550 00 00 02', '0550000002', 'Alger', 'Hydra', 'Hydra, El Biar, Ben Aknoun, Birkhadem', 'Électricien qualifié, spécialiste des tableaux électriques et de la mise aux normes. Devis gratuit sur place.', 8, true, '2024-06-20T09:00:00Z'),
-  ('9c55ad45-3fc9-5683-bdf8-181eb0df3db6', 'Sofiane Belkacem', 'peintre'::metier, '0550 00 00 03', '0550000003', 'Alger', 'Kouba', 'Kouba, Birkhadem, Dely Ibrahim, Hussein Dey', 'Peintre-décorateur, 15 ans d''expérience. Travail soigné, protection du mobilier incluse. Prix au m² dégressif selon la surface.', 15, true, '2023-11-05T09:00:00Z'),
-  ('2bf49eb7-2505-5a0f-bbb3-bd10cf0bd8e9', 'Yacine Boudiaf', 'macon'::metier, '0550 00 00 04', '0550000004', 'Alger', 'Bab El Oued', 'Bab El Oued, Casbah, Rais Hamidou, Bologhine', 'Maçon polyvalent : murs, dalles, carrelage et petites rénovations. Habitué aux chantiers en médina et bâtiments anciens.', 6, false, '2025-05-02T09:00:00Z'),
-  ('eede8136-0e98-5f92-a219-42b2ac5a0d6b', 'Rachid Meziane', 'plombier'::metier, '0550 00 00 05', '0550000005', 'Alger', 'El Harrach', 'El Harrach, Bachdjarah, Bourouba, Oued Smar', '20 ans de métier. Urgences 24h/24 (dégâts des eaux). Travail garanti 3 mois sur les pièces remplacées.', 20, true, '2023-02-18T09:00:00Z'),
-  ('2b0bfdc1-6442-5e57-bfa1-b2b30b4b55aa', 'Amine Cherif', 'electricien'::metier, '0550 00 00 06', '0550000006', 'Alger', 'Bir Mourad Raïs', 'Bir Mourad Raïs, Hydra, Saoula, Birkhadem', 'Électricien bâtiment. Installation d''éclairage LED, climatisation et panneaux solaires en option.', 10, true, '2024-01-30T09:00:00Z'),
-  ('ab0490ad-714c-58c7-a170-db3af4f95ae7', 'Nabil Bouzar', 'peintre'::metier, '0550 00 00 07', '0550000007', 'Alger', 'Dar El Beïda', 'Dar El Beïda, Bab Ezzouar, Rouiba, Reghaia', 'Jeune peintre motivé, début en indépendant. Tarifs très compétitifs sur l''est d''Alger et la banlieue est.', 4, false, '2026-01-12T09:00:00Z'),
-  ('601a4232-e863-5b67-9f46-4badaea60c54', 'Hocine Zerrouki', 'macon'::metier, '0550 00 00 08', '0550000008', 'Alger', 'Hussein Dey', 'Hussein Dey, Belouizdad, Kouba, El Magharia', 'Chef d''équipe maçonnerie, 18 ans d''expérience. Gros œuvre et rénovation d''appartements.', 18, true, '2023-07-04T09:00:00Z'),
-  ('0bf35643-c769-5b2c-8512-f935e48c6364', 'Samir Lounis', 'plombier'::metier, '0550 00 00 09', '0550000009', 'Alger', 'Chéraga', 'Chéraga, Dely Ibrahim, Ouled Fayet, Draria', 'Plombier-chauffagiste. Spécialiste chauffe-eau et radiateurs. Intervention dans l''ouest d''Alger.', 9, true, '2024-09-14T09:00:00Z'),
-  ('03fa7de8-0662-5235-b43a-6f7ca3a17104', 'Farid Benali', 'electricien'::metier, '0550 00 00 10', '0550000010', 'Alger', 'Birkhadem', 'Birkhadem, Kouba, Dely Ibrahim, Gué de Constantine', 'Électricien indépendant, début de carrière. Bon pour les petits travaux et dépannages rapides à prix mini.', 3, false, '2026-03-08T09:00:00Z'),
-  ('c67e3f06-5aec-5f65-b126-70fb184fab2c', 'Djamel Ouali', 'peintre'::metier, '0550 00 00 11', '0550000011', 'Alger', 'El Biar', 'El Biar, Hydra, Ben Aknoun, Bouzareah', 'Peintre décorateur haut de gamme. Finitions soignées, staff et plâtre décoratif.', 11, true, '2024-04-22T09:00:00Z'),
-  ('21d9703a-4ea0-548c-bdbd-8fc453b5e40c', 'Sid Ahmed Brahimi', 'macon'::metier, '0550 00 00 12', '0550000012', 'Alger', 'Rouiba', 'Rouiba, Reghaia, Bordj El Kiffan, Heuraoua', 'Maçonnerie générale et carrelage. Devis gratuit, déplacement dans toute la banlieue est d''Alger.', 7, true, '2025-02-16T09:00:00Z')
+  ('697405a2-4554-5fd5-8528-b4d0126ef34c', 'Karim Benali', 'plombier'::metier, '0550 00 00 01', '0550000001', 'Oran', 'Bir El Djir', 'Bir El Djir, Canastel, Haï Es Sabah, USTO', 'Plombier depuis 12 ans, spécialisé dans la recherche de fuites et les chauffe-eau. Intervention rapide 7j/7 dans l''est d''Oran.', 12, true, '2024-03-11T09:00:00Z'),
+  ('0f151e69-87a5-5b3f-bdf5-d435444d64bb', 'Mourad Haddad', 'electricien'::metier, '0550 00 00 02', '0550000002', 'Oran', 'Oran', 'Medina Jdida, Sidi El Houari, Karguentah, Saint-Antoine', 'Électricien qualifié, spécialiste des tableaux électriques et de la mise aux normes. Devis gratuit sur place.', 8, true, '2024-06-20T09:00:00Z'),
+  ('9c55ad45-3fc9-5683-bdf8-181eb0df3db6', 'Sofiane Belkacem', 'peintre'::metier, '0550 00 00 03', '0550000003', 'Oran', 'Oran', 'Centre-ville, Miramar, Saint-Pierre, Delmonte', 'Peintre-décorateur, 15 ans d''expérience. Travail soigné, protection du mobilier incluse. Prix au m² dégressif selon la surface.', 15, true, '2023-11-05T09:00:00Z'),
+  ('2bf49eb7-2505-5a0f-bbb3-bd10cf0bd8e9', 'Yacine Boudiaf', 'macon'::metier, '0550 00 00 04', '0550000004', 'Oran', 'Oran', 'Sidi El Houari, La Casbah, Les Planteurs, Ras El Ain', 'Maçon polyvalent : murs, dalles, carrelage et petites rénovations. Habitué aux chantiers de la vieille ville et des immeubles anciens.', 6, false, '2025-05-02T09:00:00Z'),
+  ('eede8136-0e98-5f92-a219-42b2ac5a0d6b', 'Rachid Meziane', 'plombier'::metier, '0550 00 00 05', '0550000005', 'Oran', 'Es Senia', 'Es Senia, Sidi Chami, Haï Bouamama, USTO', '20 ans de métier. Urgences 24h/24 (dégâts des eaux). Travail garanti 3 mois sur les pièces remplacées.', 20, true, '2023-02-18T09:00:00Z'),
+  ('2b0bfdc1-6442-5e57-bfa1-b2b30b4b55aa', 'Amine Cherif', 'electricien'::metier, '0550 00 00 06', '0550000006', 'Oran', 'Oran', 'El Hamri, Les Castors, Gambetta, Delmonte', 'Électricien bâtiment. Installation d''éclairage LED, climatisation et panneaux solaires en option.', 10, true, '2024-01-30T09:00:00Z'),
+  ('ab0490ad-714c-58c7-a170-db3af4f95ae7', 'Nabil Bouzar', 'peintre'::metier, '0550 00 00 07', '0550000007', 'Oran', 'Hassi Bounif', 'Hassi Bounif, Es Senia, Sidi Chami, Haï Es Salem', 'Jeune peintre motivé, début en indépendant. Tarifs très compétitifs dans le sud d''Oran et les nouvelles cités.', 4, false, '2026-01-12T09:00:00Z'),
+  ('601a4232-e863-5b67-9f46-4badaea60c54', 'Hocine Zerrouki', 'macon'::metier, '0550 00 00 08', '0550000008', 'Oran', 'Oran', 'El Hamri, Ennasr, Boulanger, Les Amandiers', 'Chef d''équipe maçonnerie, 18 ans d''expérience. Gros œuvre et rénovation d''appartements.', 18, true, '2023-07-04T09:00:00Z'),
+  ('0bf35643-c769-5b2c-8512-f935e48c6364', 'Samir Lounis', 'plombier'::metier, '0550 00 00 09', '0550000009', 'Oran', 'Aïn El Turk', 'Aïn El Turk, Bousfer, Les Andalouses, El Ançor', 'Plombier-chauffagiste. Spécialiste chauffe-eau et radiateurs. Intervention sur tout le littoral ouest (Aïn El Turk, Bousfer, El Ançor).', 9, true, '2024-09-14T09:00:00Z'),
+  ('03fa7de8-0662-5235-b43a-6f7ca3a17104', 'Farid Benali', 'electricien'::metier, '0550 00 00 10', '0550000010', 'Oran', 'Bir El Djir', 'Bir El Djir, Haï Akid Lotfi, Canastel, Haï Es Sabah', 'Électricien indépendant, début de carrière. Bon pour les petits travaux et dépannages rapides à prix mini.', 3, false, '2026-03-08T09:00:00Z'),
+  ('c67e3f06-5aec-5f65-b126-70fb184fab2c', 'Djamel Ouali', 'peintre'::metier, '0550 00 00 11', '0550000011', 'Oran', 'Oran', 'Miramar, Point du Jour, Les Palmiers, Canastel', 'Peintre décorateur haut de gamme. Finitions soignées, staff et plâtre décoratif.', 11, true, '2024-04-22T09:00:00Z'),
+  ('21d9703a-4ea0-548c-bdbd-8fc453b5e40c', 'Sid Ahmed Brahimi', 'macon'::metier, '0550 00 00 12', '0550000012', 'Oran', 'Arzew', 'Arzew, Bethioua, Gdyel, Hassi Mefsoukh', 'Maçonnerie générale et carrelage. Devis gratuit, déplacement dans toute la zone industrielle et l''est de la wilaya.', 7, true, '2025-02-16T09:00:00Z')
 on conflict (id) do nothing;
 
 insert into public.services (id, artisan_id, label, price_min, price_max, unit) values

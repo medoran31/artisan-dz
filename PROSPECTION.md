@@ -1,6 +1,6 @@
-# 📣 Kit de prospection — Artisans DZ
+# 📣 Kit de prospection — Artisans DZ (Oran)
 
-Tout ce qu'il faut pour **recruter tes premiers artisans à Alger** et remplir leur fiche
+Tout ce qu'il faut pour **recruter tes premiers artisans à Oran** et remplir leur fiche
 en 5 minutes, directement depuis ton téléphone (espace admin → bouton **➕ Ajouter un artisan**).
 
 > **Règle d'or** : 20 fiches **solides et vérifiées** valent mieux que 200 fiches vides.
@@ -20,18 +20,37 @@ en 5 minutes, directement depuis ton téléphone (espace admin → bouton **➕ 
 
 ---
 
-## 🗺️ Où trouver les artisans (par ordre d'efficacité)
+## 🗺️ Les zones d'Oran à attaquer en priorité
 
-1. **Les quincailleries et magasins de matériaux** ⭐ *la meilleure piste*
+| Priorité | Zone / commune | Pourquoi ça marche |
+|---|---|---|
+| 🥇 1 | **Oran centre** — Medina Jdida, Sidi El Houari, El Hamri, Centre-ville, Miramar | Très dense (~674 000 hab.) + le **marché de Medina Jdida**, l'un des plus grands du pays : les artisans y passent tous |
+| 🥈 2 | **Bir El Djir** — Akid Lotfi, Canastel, Haï Es Sabah, USTO | Commune en pleine expansion (~172 000 hab.), **chantiers partout** (plombiers, maçons, peintres) |
+| 🥉 3 | **Es Senia + Sidi Chami** — USTO, Haï Bouamama | ~212 000 hab. à eux deux, cités neuves, beaucoup de rénovations |
+| 4 | **Arzew / Bethioua / Gdyel** | Zone industrielle : artisans sollicités pour l'entretien et le logement |
+| 5 | **Littoral ouest** — Aïn El Turk, Bousfer, El Ançor, Les Andalouses | Maisons et résidences secondaires → plomberie, peinture, climatisation |
+
+*Conseil : ne t'éparpille pas. **Termine un quartier avant d'en commencer un autre** — c'est
+comme ça que le bouche-à-oreille d'un quartier fonctionne.*
+
+---
+
+## 📍 Où trouver les artisans (par ordre d'efficacité)
+
+1. **Le marché de Medina Jdida et ses quincailleries** ⭐ *la meilleure piste*
    Le vendeur connaît **tous** les artisans du quartier et ils passent tous chez lui.
    Va voir le gérant : « Je cherche des plombiers sérieux du quartier, vous en connaissez ? »
-2. **Les chantiers en cours** — maçon, peintre, plombier, électricien sont sur place.
-3. **Les cafés du quartier**, le matin (c'est là que les artisans attendent le client).
-4. **Facebook** — groupes « petites annonces Alger », groupes de quartier (Kouba, Bab Ezzouar,
-   El Harrach, Hydra…). Cherche aussi les pages des artisans : tape « **plombier Alger** »,
-   « **électricien Kouba** », « **peintre bâtiment Alger** ».
-5. **TikTok** — beaucoup d'artisans algériens y publient leurs chantiers. Commente ou écris en DM.
-6. **Les marchés / souks** du quartier (réparation électroménager, serrurerie…).
+2. **Les quincailleries et dépôts de matériaux** autour des Castors, de Delmonte,
+   de Gambetta et de la zone d'Es Senia — mêmes artisans, moins de monde.
+3. **Les chantiers en cours** (surtout **Bir El Djir** et les nouvelles cités) — maçon, peintre,
+   plombier, électricien sont sur place.
+4. **Les cafés du quartier**, le matin (c'est là que les artisans attendent le client).
+5. **Facebook** — groupes « petites annonces Oran », « Oran vend », groupes de quartier
+   (Bir El Djir, Es Senia, Sidi El Houari, Aïn El Turk…). Cherche aussi les pages des artisans :
+   tape « **plombier Oran** », « **électricien Bir El Djir** », « **peintre bâtiment Oran** ».
+6. **TikTok** — beaucoup d'artisans algériens y publient leurs chantiers. Commente ou écris en DM.
+7. **Les syndics d'immeubles** (gardien/résidence) : ils connaissent tous les artisans qui
+   interviennent dans l'immeuble. Piste très rapide dans le centre et à Bir El Djir.
 
 ---
 
@@ -39,7 +58,7 @@ en 5 minutes, directement depuis ton téléphone (espace admin → bouton **➕ 
 
 ### Variante 1 — premier contact
 ```
-Salam alikoum, je m'appelle Mohamed, je lance un annuaire d'artisans vérifiés à Alger
+Salam alikoum, je m'appelle Mohamed, je lance un annuaire d'artisans vérifiés à Oran
 (artisan-dz.vercel.app).
 Je cherche des plombiers/électriciens sérieux de [quartier] pour inscrire leur fiche.
 C'est 100% gratuit et je le fais moi-même en 5 minutes : vous avez juste besoin de WhatsApp.
@@ -49,14 +68,14 @@ C'est 100% gratuit et je le fais moi-même en 5 minutes : vous avez juste besoin
 ### Variante 2 — après avoir vu sa page Facebook
 ```
 Salam alikoum, j'ai vu votre page et vos réalisations à [quartier], très bon travail 👍
-Je lance un annuaire d'artisans vérifiés à Alger : quand quelqu'un cherche un
+Je lance un annuaire d'artisans vérifiés à Oran : quand quelqu'un cherche un
 [plombier] à [quartier], il tombe sur vous.
 Je crée votre fiche gratuitement, c'est moi qui remplis tout. Je vous montre ?
 ```
 
 ### Variante 3 — relance (2–3 jours après, une seule fois)
 ```
-Salam, petit rappel sur l'annuaire d'artisans à Alger 🙂
+Salam, petit rappel sur l'annuaire d'artisans à Oran 🙂
 Votre fiche est prête, il me manque juste votre accord pour la publier.
 Je peux vous envoyer un aperçu avant si vous voulez.
 ```
@@ -69,7 +88,7 @@ Je peux vous envoyer un aperçu avant si vous voulez.
 1. **Bonjour + je ne vends rien**
    « Salam, je ne vends rien, je vous rassure tout de suite. »
 2. **Qui je suis**
-   « Je crée un annuaire des artisans d'Alger sur internet — les gens cherchent "plombier Kouba"
+   « Je crée un annuaire des artisans d'Oran sur internet — les gens cherchent "plombier Bir El Djir"
    sur Google ou TikTok et trouvent votre numéro. »
 3. **L'offre**
    « Je vous inscris **gratuitement**, c'est moi qui remplis la fiche. Vous ne payez rien, jamais. »
@@ -120,7 +139,8 @@ Ce que **tu** demandes :
 - [ ] **Métier** — plombier / électricien / peintre / maçon
 - [ ] **Téléphone** ⚠️ *appelle-le devant lui pour vérifier que ça sonne vraiment*
 - [ ] **WhatsApp** — la plupart du temps le même que le téléphone
-- [ ] **Commune** + **quartiers** desservis (ex : Kouba, Birkhadem…)
+- [ ] **Commune** (Oran, Bir El Djir, Es Senia, Aïn El Turk…) + **quartiers** desservis
+      (ex : Medina Jdida, Sidi El Houari, Canastel…)
 - [ ] **Années d'expérience** — demande-lui, il te le dira
 - [ ] **Présentation** — recopie ce qu'il te dit, en 2 phrases
 - [ ] **2 ou 3 prestations avec fourchettes de prix** (ex : Recherche de fuite 3000–6000 DA)

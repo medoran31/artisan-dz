@@ -9,6 +9,7 @@
  * à l'autre sans rien changer dans les composants.
  */
 import { supabase, isSupabaseEnabled } from './supabase'
+import { CITY } from './constants'
 import { DEMO_ARTISANS } from './seed'
 
 export const DATA_MODE = isSupabaseEnabled ? 'supabase' : 'demo'
@@ -17,36 +18,6 @@ const LS_KEY = 'artisan-dz:db:v1'
 
 // Identifiant d'artisan en mode Supabase (uuid v4).
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
-
-export const ALGER_COMMUNES = [
-  'Bab Ezzouar',
-  'Bab El Oued',
-  'Bachdjarah',
-  'Belouizdad',
-  'Ben Aknoun',
-  'Bir Mourad Raïs',
-  'Birkhadem',
-  'Bologhine',
-  'Bordj El Kiffan',
-  'Bouzareah',
-  'Chéraga',
-  'Dar El Beïda',
-  'Dely Ibrahim',
-  'Draria',
-  'El Biar',
-  'El Harrach',
-  'El Magharia',
-  'Hussein Dey',
-  'Hydra',
-  'Kouba',
-  'Mohammadia',
-  'Oued Smar',
-  'Ouled Fayet',
-  'Rais Hamidou',
-  'Reghaia',
-  'Rouiba',
-  'Saoula',
-]
 
 /* ------------------------------------------------------------------ */
 /* Helpers                                                             */
@@ -242,7 +213,7 @@ export async function createArtisan(payload) {
         metier: payload.metier,
         phone: payload.phone,
         whatsapp: payload.whatsapp || payload.phone,
-        wilaya: payload.wilaya || 'Alger',
+        wilaya: payload.wilaya || CITY,
         commune: payload.commune,
         quartiers: payload.quartiers || '',
         bio: payload.bio || '',
@@ -271,7 +242,7 @@ export async function createArtisan(payload) {
     metier: payload.metier,
     phone: payload.phone,
     whatsapp: payload.whatsapp || payload.phone,
-    wilaya: payload.wilaya || 'Alger',
+    wilaya: payload.wilaya || CITY,
     commune: payload.commune,
     quartiers: payload.quartiers || '',
     bio: payload.bio || '',
@@ -471,7 +442,7 @@ export async function adminCreateArtisan(payload) {
         metier: payload.metier,
         phone: payload.phone,
         whatsapp: payload.whatsapp || payload.phone,
-        wilaya: payload.wilaya || 'Alger',
+        wilaya: payload.wilaya || CITY,
         commune: payload.commune,
         quartiers: payload.quartiers || '',
         bio: payload.bio || '',

@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import ArtisanCard from '../components/ArtisanCard'
 import { useToast } from '../components/Toast'
-import { METIERS } from '../lib/constants'
-import { ALGER_COMMUNES, getArtisans, getStats } from '../lib/data'
+import { CITY, COMMUNES, METIERS } from '../lib/constants'
+import { getArtisans, getStats } from '../lib/data'
 
 export default function Home() {
   const navigate = useNavigate()
@@ -81,8 +81,8 @@ export default function Home() {
               aria-label="Recherche"
             />
             <select value={commune} onChange={(e) => setCommune(e.target.value)} aria-label="Commune">
-              <option value="">Toute la wilaya d'Alger</option>
-              {ALGER_COMMUNES.map((c) => (
+              <option value="">Toute la wilaya d'{CITY}</option>
+              {COMMUNES.map((c) => (
                 <option key={c} value={c}>
                   {c}
                 </option>
@@ -113,7 +113,7 @@ export default function Home() {
 
         <section className="section">
           <div className="section__head">
-            <h2 className="section__title">Les mieux notés à Alger</h2>
+            <h2 className="section__title">Les mieux notés à {CITY}</h2>
             <Link className="section__link" to="/recherche">
               Tout voir →
             </Link>

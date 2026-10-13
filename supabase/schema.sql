@@ -23,7 +23,7 @@ create table if not exists public.artisans (
   metier           metier not null,
   phone            text not null,
   whatsapp         text,
-  wilaya           text not null default 'Alger',
+  wilaya           text not null default 'Oran',
   commune          text not null,
   quartiers        text default '',
   bio              text default '',

@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { useToast } from './Toast'
-import { METIERS } from '../lib/constants'
-import { ALGER_COMMUNES } from '../lib/data'
+import { COMMUNES, CITY, METIERS } from '../lib/constants'
 
 const UNITS = ['forfait', 'm²', 'heure', 'ml']
 const emptyService = () => ({ label: '', price_min: '', price_max: '', unit: 'forfait' })
@@ -22,7 +21,7 @@ export default function ArtisanForm({ admin = false, busy = false, onSubmit }) {
     metier: 'plombier',
     phone: '',
     whatsapp: '',
-    commune: 'Bab Ezzouar',
+    commune: CITY,
     quartiers: '',
     years_experience: '',
     bio: '',
@@ -111,7 +110,7 @@ export default function ArtisanForm({ admin = false, busy = false, onSubmit }) {
       <div className="field">
         <label htmlFor="a-commune">Commune *</label>
         <select id="a-commune" value={form.commune} onChange={set('commune')}>
-          {ALGER_COMMUNES.map((c) => (
+          {COMMUNES.map((c) => (
             <option key={c} value={c}>
               {c}
             </option>
@@ -125,7 +124,7 @@ export default function ArtisanForm({ admin = false, busy = false, onSubmit }) {
           id="a-quartiers"
           value={form.quartiers}
           onChange={set('quartiers')}
-          placeholder="ex : Kouba, Birkhadem, Dely Ibrahim"
+          placeholder="ex : Medina Jdida, Sidi El Houari, Canastel"
         />
       </div>
 

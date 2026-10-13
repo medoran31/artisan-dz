@@ -394,7 +394,7 @@ function DevisForm({ artisan }) {
       </div>
       <div className="field">
         <label htmlFor="dv-commune">Votre commune</label>
-        <input id="dv-commune" value={form.commune} onChange={set('commune')} placeholder="ex : Kouba" />
+        <input id="dv-commune" value={form.commune} onChange={set('commune')} placeholder="ex : Bir El Djir" />
       </div>
       <div className="field">
         <label htmlFor="dv-desc">Décrivez le travail à réaliser *</label>

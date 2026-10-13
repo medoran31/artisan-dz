@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { CITY } from '../lib/constants'
 import { DATA_MODE } from '../lib/data'
 
 function ScrollToTop() {
@@ -17,8 +18,8 @@ export default function Layout() {
 
       {DATA_MODE === 'demo' ? (
         <div className="demo-banner">
-          🧪 Mode démo — données d'exemple (Alger) enregistrées dans ton navigateur. Configure Supabase
-          pour passer en ligne.
+          🧪 Mode démo — données d'exemple ({CITY}) enregistrées dans ton navigateur. Configure
+          Supabase pour passer en ligne.
         </div>
       ) : (
         <div className="demo-banner demo-banner--live">🟢 Connecté à Supabase — données en ligne</div>
