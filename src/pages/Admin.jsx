@@ -5,6 +5,7 @@ import ArtisanForm from '../components/ArtisanForm'
 import { Stars } from '../components/StarRating'
 import { useToast } from '../components/Toast'
 import { metierInfo, METIERS } from '../lib/constants'
+import { MESSAGE_FR, VARIANTES_AR, messageProspectionAr } from '../lib/messages'
 import {
   ADMIN_LOCAL_ONLY,
   adminCreateArtisan,
@@ -276,7 +277,7 @@ function ImportPanel({ onImport, busy }) {
   )
 }
 
-function ArtisanRow({ artisan, busy, onVerify, onUnverify, onDelete }) {
+function ArtisanRow({ artisan, busy, onVerify, onUnverify, onDelete, prospection = false }) {
   const info = metierInfo(artisan.metier)
   return (
     <div className="admin-row">
@@ -316,14 +317,37 @@ function ArtisanRow({ artisan, busy, onVerify, onUnverify, onDelete }) {
         <Link className="btn btn--outline btn--sm" to={`/artisan/${artisan.id}`}>
           Voir
         </Link>
-        <a
-          className="btn btn--outline btn--sm btn--wa"
-          href={waLink(artisan.phone, `Bonjour ${artisan.full_name}, votre fiche sur Artisans DZ est en cours de vérification.`)}
-          target="_blank"
-          rel="noreferrer"
-        >
-          💬
-        </a>
+        {prospection ? (
+          <>
+            <a
+              className="btn btn--whatsapp btn--sm"
+              href={waLink(artisan.phone, messageProspectionAr(artisan.id))}
+              target="_blank"
+              rel="noreferrer"
+              title="Envoyer le message d'invitation en arabe"
+            >
+              💬 WhatsApp عربي
+            </a>
+            <a
+              className="btn btn--outline btn--sm btn--wa"
+              href={waLink(artisan.phone, MESSAGE_FR)}
+              target="_blank"
+              rel="noreferrer"
+              title="Même message, en français"
+            >
+              FR
+            </a>
+          </>
+        ) : (
+          <a
+            className="btn btn--outline btn--sm btn--wa"
+            href={waLink(artisan.phone, `Bonjour ${artisan.full_name}, votre fiche sur Artisans DZ est en cours de vérification.`)}
+            target="_blank"
+            rel="noreferrer"
+          >
+            💬
+          </a>
+        )}
 
         {artisan.verified ? (
           <button className="btn btn--ghost btn--sm" disabled={busy} onClick={() => onUnverify(artisan)}>
@@ -608,11 +632,57 @@ function Dashboard({ session, onSignOut }) {
           {tab === 'pending' && (
             <>
               <div className="results-head">
-                <b>Artisans en attente de vérification</b>
+                <b>Artisans à contacter</b>
                 <span className="small muted">
-                  Vérifie le numéro de téléphone et la fiche avant de donner le badge ✅
+                  Contacte-les sur WhatsApp (message en arabe), puis donne le badge ✅ dès qu'ils
+                  sont d'accord.
                 </span>
               </div>
+
+              <div
+                className="toast-note"
+                style={{ background: '#f0fdf4', borderColor: '#bbf7d0', color: '#14532d' }}
+              >
+                📲 <b>Mode d'emploi :</b> clique sur <b>💬 WhatsApp عربي</b> pour envoyer le message
+                (il est déjà écrit, il ne reste qu'à appuyer sur « Envoyer »). Le bouton <b>FR</b>
+                envoie la même chose en français.
+                <br />
+                ⚠️ Envoie <b>5 à 8 messages par jour maximum</b> — pas les {pending.length} d'un coup,
+                sinon WhatsApp peut bloquer ton numéro. Pas de réponse = la fiche reste
+                « 📄 Non vérifiée ».
+                <details style={{ marginTop: 8 }}>
+                  <summary style={{ cursor: 'pointer' }}>
+                    👀 Voir les messages envoyés (arabe / français)
+                  </summary>
+                  {VARIANTES_AR.map((m, i) => (
+                    <div key={i} style={{ marginTop: 10 }}>
+                      <div className="small" style={{ fontWeight: 700 }}>
+                        Version {i + 1} (arabe)
+                      </div>
+                      <div
+                        dir="rtl"
+                        style={{
+                          textAlign: 'right',
+                          whiteSpace: 'pre-wrap',
+                          lineHeight: 1.9,
+                          fontSize: 14.5,
+                        }}
+                      >
+                        {m}
+                      </div>
+                    </div>
+                  ))}
+                  <div style={{ marginTop: 10 }}>
+                    <div className="small" style={{ fontWeight: 700 }}>
+                      Version française
+                    </div>
+                    <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.7, fontSize: 14.5 }}>
+                      {MESSAGE_FR}
+                    </div>
+                  </div>
+                </details>
+              </div>
+
               {pending.length === 0 ? (
                 <div className="empty">
                   <div className="empty__icon">🎉</div>
@@ -624,6 +694,7 @@ function Dashboard({ session, onSignOut }) {
                   <ArtisanRow
                     key={a.id}
                     artisan={a}
+                    prospection
                     busy={busy === a.id}
                     onVerify={(art) =>
                       run(a.id, () => adminSetVerified(art.id, true), `${art.full_name} est maintenant vérifié ✅`)
