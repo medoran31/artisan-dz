@@ -16,12 +16,15 @@ export default function Layout() {
     <div className="app">
       <ScrollToTop />
 
-      {DATA_MODE === 'demo' ? (
+      {DATA_MODE === 'demo' && (
         <div className="demo-banner">
           🧪 Mode démo — données d'exemple ({CITY}) enregistrées dans ton navigateur. Configure
           Supabase pour passer en ligne.
         </div>
-      ) : (
+      )}
+
+      {/* Bandeau technique : visible seulement sur ton ordinateur (jamais sur le site public). */}
+      {import.meta.env.DEV && DATA_MODE === 'supabase' && (
         <div className="demo-banner demo-banner--live">🟢 Connecté à Supabase — données en ligne</div>
       )}
 
@@ -85,7 +88,8 @@ export default function Layout() {
         <div className="container">
           <b>Artisans DZ</b> — trouvez un artisan de confiance près de chez vous.
           <br />
-          Projet de démonstration. Les artisans de cette version sont fictifs. ·
+          Annuaire des artisans de la wilaya d'Oran. Une fiche n'est marquée « ✅ Vérifié »
+          qu'après confirmation avec l'artisan. ·
           <NavLink to="/ajouter"> Ajouter un artisan</NavLink> ·
           <NavLink to="/admin"> Espace admin</NavLink>
         </div>
