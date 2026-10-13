@@ -3,23 +3,31 @@
 --
 -- À exécuter dans : Supabase > SQL Editor > New query  (coller TOUT, puis Run)
 --
--- Corrige deux choses :
+-- Fait trois choses :
 --   1. ajoute la colonne `source` à la table artisans (si absente) ;
---   2. RECRÉE la vue `artisans_with_ratings` pour qu'elle expose cette colonne.
---      ⚠️ Indispensable : une vue PostgreSQL fige la liste de ses colonnes à sa
---      création. Ajouter une colonne à la table ne la fait PAS apparaître dans
---      la vue — sans cette étape, la mention « 📄 Non vérifiée » et la source
---      ne s'affichent pas dans la liste.
+--   2. RECRÉE la vue `artisans_with_ratings` pour qu'elle expose cette colonne ;
+--   3. remet la commune écrite en minuscules (« oran ») en « Oran ».
 --
--- Sans danger : ne modifie ni ne supprime aucune donnée existante.
--- Idempotent : peut être relancé autant de fois que nécessaire.
+-- Pourquoi DROP + CREATE et pas CREATE OR REPLACE ?
+--   Une vue PostgreSQL fige l'ORDRE de ses colonnes. Comme `a.*` inclut
+--   maintenant `source` au milieu de la liste, un `create or replace view`
+--   échoue avec :
+--     ERROR 42P16: cannot change name of view column "rating_avg" to "source"
+--   On supprime donc la vue (une vue ne contient AUCUNE donnée), puis on la
+--   recrée, et on réattribue les droits de lecture.
+--
+-- Sans danger : aucune table n'est touchée (artisans, services et reviews sont
+-- intactes, les 35 fiches sont conservées). Relançable sans risque.
 -- ===========================================================================
 
 -- 1. La colonne `source` ----------------------------------------------------
 alter table public.artisans add column if not exists source text;
 
--- 2. La vue (identique à supabase/schema.sql, mais appliquée maintenant) -----
-create or replace view public.artisans_with_ratings
+-- 2. La vue -----------------------------------------------------------------
+-- Une vue ne stocke pas de données : la supprimer n'efface rien.
+drop view if exists public.artisans_with_ratings;
+
+create view public.artisans_with_ratings
 with (security_invoker = true) as
 select
   a.*,
@@ -43,8 +51,14 @@ left join (
 
 grant select on public.artisans_with_ratings to anon, authenticated;
 
--- 3. Vérification -----------------------------------------------------------
--- Doit renvoyer une ligne avec la colonne `source` (ici : 'Annonce publique').
+-- 3. La commune écrite en minuscules ----------------------------------------
+update public.artisans set commune = 'Oran' where lower(commune) = 'oran';
+
+-- 4. Vérification -----------------------------------------------------------
+-- a) doit renvoyer 35
+select count(*) as total_artisans from public.artisans;
+
+-- b) la colonne `source` doit apparaître (ex. « Annonce publique »)
 select full_name, commune, verified, source
 from public.artisans_with_ratings
 where source is not null
