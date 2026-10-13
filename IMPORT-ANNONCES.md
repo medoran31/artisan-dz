@@ -134,6 +134,30 @@ obtiens l'accord en plus du numéro.
 
 ---
 
+## 🧹 Tri obligatoire : les annonces sont souvent périmées
+
+⚠️ **Leçon apprise sur le terrain** : les annonces publiques ont parfois **plus de 10 ans**.
+Résultat : une partie des numéros
+
+- appartient à des gens qui **ont arrêté le métier**,
+- ou a été **réattribuée** à quelqu'un qui n'a rien à voir avec la plomberie.
+
+Donc **l'import n'est pas une fin en soi** : c'est une liste d'appel **à trier**. À chaque contact :
+
+| Ce que tu constates | Ce que tu fais |
+|---|---|
+| C'est bien un plombier et il est d'accord | **✅ Vérifier** → sa fiche devient vérifiée |
+| Il a changé de métier / ce n'est pas lui / numéro faux | **❌ Supprimer** → la fiche part tout de suite |
+| Pas de réponse | On garde (fiche « 📄 Non vérifiée »), on revoit plus tard |
+
+**Règle d'or** : ne jamais laisser un numéro faux en ligne. Un client qui appelle un mauvais
+numéro ne revient jamais — et c'est le seul client qui compte au début.
+
+**Conclusion** : l'import sert à **démarrer**, pas à remplir. La vraie croissance vient du
+bouche-à-oreille et du terrain (voir `PROSPECTION.md`).
+
+---
+
 ## ☎️ Le lien « Vous êtes cet artisan ? »
 
 Chaque fiche importée affiche automatiquement :

@@ -365,7 +365,7 @@ function ArtisanRow({ artisan, busy, onVerify, onUnverify, onDelete, prospection
           title="Supprimer définitivement"
           onClick={() => onDelete(artisan)}
         >
-          🗑
+          {prospection ? '❌ Supprimer' : '🗑'}
         </button>
       </div>
     </div>
@@ -650,6 +650,9 @@ function Dashboard({ session, onSignOut }) {
                 ⚠️ Envoie <b>5 à 8 messages par jour maximum</b> — pas les {pending.length} d'un coup,
                 sinon WhatsApp peut bloquer ton numéro. Pas de réponse = la fiche reste
                 « 📄 Non vérifiée ».
+                <br />
+                ❌ <b>Tri :</b> ces numéros viennent d'anciennes annonces. Si la personne n'est pas (ou
+                plus) plombier, clique sur <b>❌ Supprimer</b> pour retirer sa fiche du site.
                 <details style={{ marginTop: 8 }}>
                   <summary style={{ cursor: 'pointer' }}>
                     👀 Voir les messages envoyés (arabe / français)
