@@ -49,8 +49,8 @@ export default function Home() {
         <div className="container">
           <h1 className="hero__title">Un artisan de confiance, près de chez vous.</h1>
           <p className="hero__sub">
-            Plombier, électricien, peintre ou maçon : trouvez un professionnel <b>vérifié</b>, avec les
-            avis de vrais clients et des tarifs indicatifs affichés avant de l'appeler.
+            Plombier, électricien, peintre ou maçon : trouvez un artisan à {CITY}. Les fiches marquées{' '}
+            <b>✅ Vérifié</b> ont été confirmées directement avec l'artisan.
           </p>
           <div className="hero__stats">
             <div className="hero__stat">
@@ -147,8 +147,8 @@ export default function Home() {
               <div className="feature">
                 <span className="feature__icon">🛡️</span>
                 <div>
-                  <b>Artisans vérifiés</b>
-                  <p>Pièce d'identité et références contrôlées avant publication du profil.</p>
+                  <b>Fiches vérifiées</b>
+                  <p>Chaque artisan confirme son identité et ses références pour obtenir le badge ✅.</p>
                 </div>
               </div>
               <div className="feature">
