@@ -222,6 +222,26 @@ en bas de chaque page). Il sert à :
    - ✅ **Coche « Auto Confirm User »** ⚠️ — sans ça, la connexion sera refusée
 4. Clique sur **Create user**
 
+> 💡 **Quel email choisir ? Le tien, mais lequel ?**
+> L'email saisi ici est **uniquement l'identifiant pour te connecter à l'espace admin de l'app**.
+> Il peut être **n'importe lequel** de tes emails (celui de ton compte Supabase, celui de ton compte
+> Vercel, ou un autre) : ça n'a aucune importance… **tant que tu t'en souviens**.
+>
+> Règle simple :
+> - **Vercel** → son email ne sert qu'à ouvrir le **tableau de bord Vercel**. Jamais pour l'app.
+> - **Supabase** → son email ne sert qu'à ouvrir le **tableau de bord Supabase**. Jamais pour l'app.
+> - **L'app (`/#/admin`)** → l'email tapé dans **Authentication → Users**, c'est-à-dire ici même.
+>
+> Si tu as un doute, cette requête (SQL Editor → New query) te dit **exactement** quel email utiliser,
+> et s'il a les droits admin :
+>
+> ```sql
+> select u.email, (a.user_id is not null) as admin
+> from auth.users u
+> left join public.admins a on a.user_id = u.id
+> order by u.created_at desc;
+> ```
+
 ### D.2 — Autoriser ce compte comme administrateur
 
 1. Supabase → **SQL Editor** → **+ New query**
