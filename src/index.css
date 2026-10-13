@@ -171,6 +171,34 @@ h1, h2, h3, h4 {
   }
 }
 
+/* Accès admin : petit bouton discret, toujours visible (aussi sur téléphone). */
+.nav__admin {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--line);
+}
+
+.nav__admin:hover {
+  border-color: var(--brand-700);
+}
+
+@media (max-width: 559px) {
+  /* Sur téléphone, le sous-titre de la marque prend trop de place : on le masque
+     et l'accès admin devient une simple icône (cadenas). */
+  .brand small {
+    display: none;
+  }
+
+  .nav__admin-label {
+    display: none;
+  }
+
+  .nav__admin {
+    padding: 8px 10px;
+  }
+}
+
 /* ------------------------------ Buttons --------------------------------- */
 .btn {
   display: inline-flex;
