@@ -83,6 +83,75 @@ Je peux vous envoyer un aperçu avant si vous voulez.
 
 ---
 
+## 🕌 Le message en arabe (pour les fiches importées)
+
+La plupart des artisans d'Oran sont **arabophones** : écris-leur en arabe (mélange d'arabe simple
+et de darja), c'est beaucoup plus convaincant. L'angle qui marche : **« publicité gratuite pour
+ton activité »**.
+
+> ⚠️ **Ne pas envoyer les 22 messages d'un coup.** WhatsApp bloque les numéros qui envoient le même texte
+> à beaucoup d'inconnus. Fais **5 à 8 messages par jour**, avec une pause, et **alterne les 3 versions**
+> ci-dessous (ça casse la répétition).
+
+### Version 1 — l'offre claire (صفحة إعلانية مجانية)
+
+```
+السلام عليكم 🌹
+أنا من موقع «Artisans DZ»، دليل الحرفيين في وهران.
+حضرنالك صفحة إعلانية مجانية على الإنترنت لخدمتك في السباكة والتدفئة، فيها اسمك ورقم
+هاتفك، باش العملاء اللي يقلبو على سبّاك في وهران يلقاوك ويتصلو بيك بسهولة.
+الصفحة مجانية 100% وما فيها حتى خلاص، وهدفها تجيبلك عملاء جداد.
+إذا كنت موافق، نتحققو معاك من المعلومات في دقيقتين ونحطولك علامة «✅ متحقَّق منه» باش
+تبان أكثر في الموقع.
+وفي أي وقت تقدر تبدّل ولا تحيّد الصفحة، بلا مشكل.
+بارك الله فيك 🙏
+```
+
+### Version 2 — directe et chaleureuse
+
+```
+السلام عليكم،
+معاك من «Artisans DZ»، الدليل الإلكتروني للحرفيين في وهران.
+رانا حطينا إعلان مجاني لخدمتك في السباكة والتدفئة في الموقع، بالاسم ورقم الهاتف، باش
+يوصلوك العملاء من وهران اللي يبحثو على سبّاك.
+مجاني كامل، بلا خلاص، والهدف يجيبلك طلبات وعملاء جداد.
+واش رايك نتحققو من المعلومات معاك في دقيقتين ونحطولك شارة «✅ متحقّق منه»؟
+وإذا حبيت تبدّل ولا تحيّد الصفحة، ديرها وقت ما تحب، بلا أي التزام.
+شكرا، وربي يعاونك 💪
+```
+
+### Version 3 — courte (pour les gens pressés)
+
+```
+السلام عليكم،
+أنا من موقع «Artisans DZ» — دليل الحرفيين في وهران.
+خليتلك صفحة إعلانية مجانية في الموقع لخدمتك في السباكة، فيها اسمك ورقم هاتفك، باش
+يجيوك العملاء من وهران اللي يبحثو على سبّاك.
+الصفحة مجانية 100%.
+إذا موافق، نأكدو المعلومات في دقيقتين ونحطولك علامة «✅ متحقّق منه».
+وفي أي وقت تقدر تحيّد الصفحة، بلا مشكل. 🙏
+```
+
+### Version française (pour les artisans francophones)
+
+```
+Bonjour,
+Je vous contacte de la part de « Artisans DZ », l'annuaire des artisans d'Oran.
+J'ai préparé pour votre activité une page publicitaire GRATUITE sur internet, avec votre nom
+et votre numéro : les habitants d'Oran qui cherchent un plombier pourront vous trouver et
+vous appeler facilement.
+C'est 100 % gratuit, et le but est de vous amener de nouveaux clients.
+Si vous êtes d'accord, on vérifie vos informations ensemble (2 minutes) et vous recevez le
+badge « ✅ Vérifié », qui met votre fiche en avant sur le site.
+Vous pourrez modifier ou supprimer votre fiche à tout moment, sans engagement.
+Merci et bon courage !
+```
+
+> 📄 Ces textes sont aussi disponibles en un clic (liens WhatsApp déjà prêts pour les 22 artisans)
+> dans le fichier `artisans-oran-whatsapp.html` livré sur ton Bureau.
+
+---
+
 ## 🚶 En face à face — le script des 30 secondes
 
 1. **Bonjour + je ne vends rien**
