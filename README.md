@@ -19,7 +19,7 @@ Fonctionne **immédiatement en mode démo** (données locales), puis bascule sur
 | **Laisser un avis** | Note 1–5, prestation, **prix payé**, commentaire |
 | **Demander un devis** | Formulaire transmis à l'artisan |
 | **Créer sa fiche** | Formulaire artisan avec tarifs + badge « En vérification » |
-| **Espace admin** | Vérifier / refuser un artisan, modérer les avis, consulter les demandes de devis (protégé par un compte Supabase Auth) |
+| **Espace admin** | Vérifier / refuser un artisan, **ajouter une fiche sur le terrain**, modérer les avis, consulter les demandes de devis (protégé par un compte Supabase Auth) |
 
 **Tarifs indicatifs** : affichés par prestation (ex. *recherche de fuite 2 500 – 4 500 DA*) et enrichis
 par les **prix réellement déclarés dans les avis** — c'est ce qui crée la confiance.
@@ -137,6 +137,7 @@ artisan-dz/
 │   │   ├── constants.js   # métiers, couleurs
 │   │   └── format.js      # prix (DA), dates, WhatsApp, initiales
 │   ├── components/        # Header, ArtisanCard, Stars, Badges, Toasts…
+│   │                       # + ArtisanForm (formulaire partagé public / admin)
 │   ├── pages/             # Home, Search, ArtisanDetail, AddArtisan, Admin
 │   └── index.css          # design system (mobile first)
 ├── scripts/
@@ -155,6 +156,16 @@ artisan-dz/
 `createArtisan`, `addReview`, `createDevis`, plus les fonctions d'admin `checkAdmin`,
 `adminLoadAll`, `adminSetVerified`, `adminSetReviewStatus`…). Si `.env` est renseigné → Supabase,
 sinon → localStorage. Aucun composant à modifier.
+
+---
+
+## 📚 Documentation
+
+| Fichier | À quoi ça sert |
+|---|---|
+| `README.md` | vue d'ensemble, installation, structure, sécurité |
+| `MISE-EN-LIGNE.md` | mettre en ligne (GitHub + Vercel) et créer le compte administrateur |
+| `PROSPECTION.md` | **kit terrain** : messages WhatsApp, script d'approche, réponses aux objections, checklist d'inscription |
 
 ---
 

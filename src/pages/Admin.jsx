@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Avatar from '../components/Avatar'
+import ArtisanForm from '../components/ArtisanForm'
 import { Stars } from '../components/StarRating'
 import { useToast } from '../components/Toast'
 import { metierInfo } from '../lib/constants'
 import {
   ADMIN_LOCAL_ONLY,
+  adminCreateArtisan,
   adminDeleteArtisan,
   adminDeleteReview,
   adminLoadAll,
@@ -323,6 +325,25 @@ function Dashboard({ session, onSignOut }) {
     { id: 'devis', label: `📨 Demandes (${data.devis.length})` },
   ]
 
+  // Création d'une fiche sur le terrain (l'admin remplit à la place de l'artisan).
+  const handleCreate = async (payload) => {
+    setBusy('new')
+    try {
+      const created = await adminCreateArtisan(payload)
+      toast.success(
+        payload.verified === false
+          ? `Fiche de ${created.full_name} créée — en attente de vérification.`
+          : `${created.full_name} est en ligne ✅`,
+      )
+      await load()
+      setTab(payload.verified === false ? 'pending' : 'verified')
+    } catch (e) {
+      toast.error(e?.message || 'Création impossible')
+    } finally {
+      setBusy(null)
+    }
+  }
+
   return (
     <div className="container" style={{ paddingTop: 20 }}>
       <div className="admin-head">
@@ -337,6 +358,12 @@ function Dashboard({ session, onSignOut }) {
           </div>
         </div>
         <div className="admin-head__actions">
+          <button
+            className={`btn btn--sm ${tab === 'add' ? 'btn--primary' : 'btn--outline'}`}
+            onClick={() => setTab(tab === 'add' ? 'pending' : 'add')}
+          >
+            {tab === 'add' ? '✕ Fermer' : '➕ Ajouter un artisan'}
+          </button>
           <button className="btn btn--outline btn--sm" onClick={load} disabled={loading}>
             ↻ Rafraîchir
           </button>
@@ -377,6 +404,19 @@ function Dashboard({ session, onSignOut }) {
         <div className="spinner" />
       ) : (
         <>
+          {tab === 'add' && (
+            <>
+              <div className="results-head">
+                <b>➕ Ajouter un artisan</b>
+                <span className="small muted">
+                  Remplis la fiche pendant que tu es avec l'artisan : le badge ✅ peut être posé tout
+                  de suite.
+                </span>
+              </div>
+              <ArtisanForm admin busy={busy === 'new'} onSubmit={handleCreate} />
+            </>
+          )}
+
           {tab === 'pending' && (
             <>
               <div className="results-head">

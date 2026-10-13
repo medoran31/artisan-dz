@@ -194,8 +194,24 @@ h1, h2, h3, h4 {
     display: none;
   }
 
-  .nav__admin {
+  .nav a.nav__admin {
     padding: 8px 10px;
+  }
+}
+
+/* Très petits téléphones : on resserre le menu pour éviter tout débordement. */
+@media (max-width: 400px) {
+  .nav {
+    gap: 2px;
+  }
+
+  .nav a {
+    padding: 8px 8px;
+    font-size: 13px;
+  }
+
+  .nav a.nav__admin {
+    padding: 8px 9px;
   }
 }
 
@@ -868,6 +884,18 @@ h1, h2, h3, h4 {
   width: 18px;
   height: 18px;
   accent-color: var(--brand);
+}
+
+/* Case à cocher avec un texte long : on aligne en haut, pas au centre. */
+.checkbox--block {
+  align-items: flex-start;
+  margin-top: 18px;
+  cursor: pointer;
+}
+
+.checkbox--block input {
+  flex: none;
+  margin-top: 2px;
 }
 
 /* Rating input */

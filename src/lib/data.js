@@ -449,6 +449,49 @@ export async function adminGetArtisans({ verified } = {}) {
   return list
 }
 
+/**
+ * Création d'une fiche par un administrateur (recrutement sur le terrain).
+ * Contrairement à `createArtisan`, le badge ✅ peut être posé tout de suite :
+ * l'admin a rencontré l'artisan et contrôlé ses papiers.
+ */
+export async function adminCreateArtisan(payload) {
+  const services = (payload.services || []).filter((s) => s.label)
+  const verified = payload.verified !== false
+
+  if (DATA_MODE === 'supabase') {
+    const { data, error } = await supabase
+      .from('artisans')
+      .insert({
+        full_name: payload.full_name,
+        metier: payload.metier,
+        phone: payload.phone,
+        whatsapp: payload.whatsapp || payload.phone,
+        wilaya: payload.wilaya || 'Alger',
+        commune: payload.commune,
+        quartiers: payload.quartiers || '',
+        bio: payload.bio || '',
+        years_experience: Number(payload.years_experience) || 0,
+        verified,
+        photo_url: payload.photo_url || null,
+      })
+      .select()
+      .single()
+    if (error) throw error
+    if (services.length) {
+      const { error: e2 } = await supabase
+        .from('services')
+        .insert(services.map((s) => ({ ...s, artisan_id: data.id })))
+      if (e2) throw e2
+    }
+    return getArtisan(data.id)
+  }
+
+  // Mode démo : on crée puis on ajuste le badge localement.
+  const created = await createArtisan({ ...payload, services })
+  await adminSetVerified(created.id, verified)
+  return getArtisan(created.id)
+}
+
 export async function adminSetVerified(id, value) {
   if (DATA_MODE === 'supabase') {
     const { error } = await supabase.from('artisans').update({ verified: !!value }).eq('id', id)
