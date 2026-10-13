@@ -4,9 +4,19 @@ import Avatar from '../components/Avatar'
 import { Stars, StarsInput } from '../components/StarRating'
 import { MetierBadge, VerifiedBadge } from '../components/Badge'
 import { useToast } from '../components/Toast'
-import { metierInfo } from '../lib/constants'
+import { metierInfo, CONTACT_PHONE } from '../lib/constants'
 import { formatDA, formatDate, formatRange, timeAgo, toWhatsapp } from '../lib/format'
 import { addReview, createDevis, getArtisan } from '../lib/data'
+
+// Lien WhatsApp vers l'administrateur (uniquement si un numéro est configuré
+// dans src/lib/constants.js -> CONTACT_PHONE).
+function contactWhatsapp(text = '') {
+  if (!CONTACT_PHONE) return null
+  const digits = String(CONTACT_PHONE).replace(/\D/g, '')
+  if (!digits) return null
+  const intl = digits.startsWith('0') ? `213${digits.slice(1)}` : digits
+  return `https://wa.me/${intl}${text ? `?text=${encodeURIComponent(text)}` : ''}`
+}
 
 export default function ArtisanDetail() {
   const { id } = useParams()
@@ -98,7 +108,7 @@ export default function ArtisanDetail() {
           <div style={{ flex: 1, minWidth: 220 }}>
             <div className="detail-name">
               {artisan.full_name}
-              <VerifiedBadge verified={artisan.verified} />
+              <VerifiedBadge verified={artisan.verified} source={artisan.source} />
             </div>
             <div className="detail-sub">
               <MetierBadge metier={artisan.metier} />{' '}
@@ -112,6 +122,25 @@ export default function ArtisanDetail() {
         </div>
 
         {artisan.bio && <p style={{ marginTop: 14, color: '#333d4c' }}>{artisan.bio}</p>}
+
+        {!artisan.verified && artisan.source && (
+          <p className="small muted" style={{ marginTop: 12, lineHeight: 1.6 }}>
+            📄 Cette fiche provient d'une source publique (<b>{artisan.source}</b>) et n'a pas
+            encore été confirmée par l'artisan.{' '}
+            {(() => {
+              const claim = contactWhatsapp(
+                `Bonjour, je souhaite corriger ou supprimer la fiche « ${artisan.full_name} » (${artisan.commune}).`,
+              )
+              return claim ? (
+                <a href={claim} target="_blank" rel="noopener noreferrer">
+                  Vous êtes cet artisan ? Demandez la correction ou la suppression.
+                </a>
+              ) : (
+                <span>Vous êtes cet artisan ? Contactez-nous pour la corriger ou la supprimer.</span>
+              )
+            })()}
+          </p>
+        )}
 
         <div className="detail-actions">
           <a className="btn btn--primary" href={`tel:${String(artisan.phone).replace(/\s/g, '')}`}>

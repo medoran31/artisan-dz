@@ -29,6 +29,11 @@ create table if not exists public.artisans (
   bio              text default '',
   years_experience int  not null default 0,
   verified         boolean not null default false,
+  -- D'où vient la fiche : 'Bouche à oreille', 'Google Maps', 'Facebook'…
+  -- NULL = fiche créée par l'artisan lui-même ou saisie au guichet.
+  -- Une fiche avec `source` et `verified = false` est une fiche IMPORTÉE,
+  -- affichée comme « non vérifiée » (voir src/components/Badge.jsx).
+  source           text,
   photo_url        text,
   created_at       timestamptz not null default now(),
   search_vector    tsvector generated always as (

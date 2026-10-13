@@ -7,6 +7,16 @@
 export const CITY = 'Oran'
 export const WILAYA = 'Oran'
 
+// Numéro affiché publiquement pour les demandes de correction / suppression
+// d'une fiche (artisan qui veut être retiré, client qui signale une erreur).
+// ⚠️ À REMPLIR avec ton numéro WhatsApp, ex : '0550 12 34 56'
+// Laisse la chaîne vide pour masquer le lien (le texte d'information reste).
+export const CONTACT_PHONE = ''
+
+// Numéro WhatsApp personnel de l'admin, utilisé dans l'espace d'administration.
+// (facultatif — laisse vide si tu n'en as pas besoin)
+export const ADMIN_WHATSAPP = ''
+
 // Les 26 communes de la wilaya d'Oran.
 export const COMMUNES = [
   'Aïn El Bia',

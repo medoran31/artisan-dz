@@ -221,6 +221,7 @@ export async function createArtisan(payload) {
         // La vérification est faite par un administrateur : jamais à l'insertion.
         verified: false,
         photo_url: payload.photo_url || null,
+        source: payload.source || null,
       })
       .select()
       .single()
@@ -249,6 +250,7 @@ export async function createArtisan(payload) {
     years_experience: Number(payload.years_experience) || 0,
     verified: false,
     photo_url: payload.photo_url || null,
+    source: payload.source || null,
     created_at: now,
     services: services.map((s, i) => ({
       id: `svc-${Date.now()}-${i}`,
@@ -449,6 +451,7 @@ export async function adminCreateArtisan(payload) {
         years_experience: Number(payload.years_experience) || 0,
         verified,
         photo_url: payload.photo_url || null,
+        source: payload.source || null,
       })
       .select()
       .single()
@@ -466,6 +469,57 @@ export async function adminCreateArtisan(payload) {
   const created = await createArtisan({ ...payload, services })
   await adminSetVerified(created.id, verified)
   return getArtisan(created.id)
+}
+
+/**
+ * Import en masse de fiches « publiques » (non vérifiées).
+ *
+ * Utilisé par l'admin pour injecter des annonces trouvées sur d'autres sites
+ * (Google Maps, Facebook…). Chaque fiche est créée avec :
+ *   - `verified = false` : jamais de badge ✅ sans vérification manuelle ;
+ *   - `source`           : la provenance, affichée publiquement sur la fiche.
+ *
+ * @param {Array} rows  [{ full_name, metier, phone, commune, quartiers, source }]
+ * @returns {Promise<{inserted:number}>}
+ */
+export async function adminImportArtisans(rows) {
+  const clean = (rows || [])
+    .filter((r) => r && r.full_name && r.phone && r.metier && r.commune)
+    .map((r) => ({
+      full_name: String(r.full_name).trim(),
+      metier: r.metier,
+      phone: String(r.phone).trim(),
+      whatsapp: String(r.whatsapp || r.phone).replace(/\s/g, ''),
+      wilaya: r.wilaya || CITY,
+      commune: String(r.commune).trim(),
+      quartiers: String(r.quartiers || '').trim(),
+      bio: String(r.bio || '').trim(),
+      years_experience: Number(r.years_experience) || 0,
+      verified: false,
+      source: String(r.source || 'Annonce publique').trim(),
+    }))
+
+  if (!clean.length) return { inserted: 0 }
+
+  if (DATA_MODE === 'supabase') {
+    const { data, error } = await supabase.from('artisans').insert(clean).select('id')
+    if (error) throw error
+    return { inserted: data?.length || clean.length }
+  }
+
+  const db = loadLocal()
+  const now = new Date().toISOString()
+  clean.forEach((r, i) => {
+    db.artisans.unshift({
+      ...r,
+      id: `local-import-${Date.now()}-${i}`,
+      created_at: now,
+      services: [],
+      reviews: [],
+    })
+  })
+  saveLocal(db)
+  return { inserted: clean.length }
 }
 
 export async function adminSetVerified(id, value) {

@@ -13,7 +13,7 @@ export default function ArtisanCard({ artisan }) {
         <div style={{ minWidth: 0, flex: 1 }}>
           <div className="card__name">
             <span>{artisan.full_name}</span>
-            {artisan.verified && <VerifiedBadge verified />}
+            <VerifiedBadge verified={artisan.verified} source={artisan.source} />
           </div>
           <div className="card__meta">
             {info.emoji} {info.label} · {artisan.commune}

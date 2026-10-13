@@ -19,7 +19,7 @@ Fonctionne **immédiatement en mode démo** (données locales), puis bascule sur
 | **Laisser un avis** | Note 1–5, prestation, **prix payé**, commentaire |
 | **Demander un devis** | Formulaire transmis à l'artisan |
 | **Créer sa fiche** | Formulaire artisan avec tarifs + badge « En vérification » |
-| **Espace admin** | Vérifier / refuser un artisan, **ajouter une fiche sur le terrain**, modérer les avis, consulter les demandes de devis (protégé par un compte Supabase Auth) |
+| **Espace admin** | Vérifier / refuser un artisan, **ajouter une fiche sur le terrain**, **importer des annonces en masse**, modérer les avis, consulter les demandes de devis (protégé par un compte Supabase Auth) |
 
 **Tarifs indicatifs** : affichés par prestation (ex. *recherche de fuite 2 500 – 4 500 DA*) et enrichis
 par les **prix réellement déclarés dans les avis** — c'est ce qui crée la confiance.
@@ -90,6 +90,10 @@ Adresse : **`/#/admin`** (lien discret « Espace admin » dans le pied de page).
 | **✅ Vérifiés** | Revoir les fiches validées |
 | **💬 Avis** | ✅ Publier · 🙈 Masquer · 🗑 Supprimer (filtres *publiés / en attente / masqués*) |
 | **📨 Demandes** | Demandes de devis reçues + **Répondre sur WhatsApp** |
+| **📥 Import rapide** | Coller une liste d'annonces (une par ligne) → crée les fiches **non vérifiées** avec leur source |
+
+> **Import rapide** : les fiches importées n'ont **jamais** le badge ✅, portent la mention
+> « 📄 Non vérifiée » + leur `source`, et sont supprimables en un clic. Voir `IMPORT-ANNONCES.md`.
 
 **Sécurité (pourquoi c'est fiable) :**
 
@@ -148,6 +152,8 @@ artisan-dz/
     ├── schema.sql         # tables, vue, RLS
     ├── admin.sql          # administrateurs, politique is_admin(), RLS admin
     ├── security.sql       # correctif : vues en security_invoker (bases déjà installées)
+    ├── ajouter-source.sql # migration : colonne `source` (bases déjà installées)
+    ├── reinitialiser.sql  # remise à zéro des données (changer de ville)
     ├── setup.sql          # INSTALLATION COMPLETE (généré, un seul copier-coller)
     └── seed.sql           # jeu de données de démonstration
 ```
@@ -166,6 +172,7 @@ sinon → localStorage. Aucun composant à modifier.
 | `README.md` | vue d'ensemble, installation, structure, sécurité |
 | `MISE-EN-LIGNE.md` | mettre en ligne (GitHub + Vercel) et créer le compte administrateur |
 | `PROSPECTION.md` | **kit terrain** : messages WhatsApp, script d'approche, réponses aux objections, checklist d'inscription |
+| `IMPORT-ANNONCES.md` | **import d'annonces publiques** : méthode, format de la liste, règles à respecter, transformation en fiches vérifiées |
 
 ---
 

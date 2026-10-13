@@ -317,7 +317,8 @@ https://ton-lien.netlify.app/#/recherche?metier=plombier&commune=Kouba
 ## 🧭 Démarrer avec une base vide (optionnel)
 
 Quand tu es prêt à saisir tes **vrais** artisans, tu peux supprimer les données de démonstration.
-Dans Supabase → **SQL Editor** :
+Le plus simple : exécute le fichier **`supabase/reinitialiser.sql`** dans Supabase → **SQL Editor**.
+(Ou colle simplement :)
 
 ```sql
 delete from public.reviews;
@@ -329,6 +330,37 @@ Ensuite, utilise le formulaire **« + Ajouter »** de l'app pour créer les vrai
 créé via le formulaire arrive avec le statut **« ⏳ En vérification »** : pour lui donner le badge
 ✅ *Vérifié*, ouvre **l'espace admin** (partie D) → onglet **⏳ À vérifier** → **Vérifier** — après
 avoir contrôlé au téléphone sa pièce d'identité et ses références.
+
+---
+
+## 🏙️ Changer de ville
+
+Tout est piloté par **un seul fichier** : `src/lib/constants.js`.
+
+```js
+export const CITY = 'Oran'          // la ville affichée partout
+export const COMMUNES = [ ... ]     // la liste déroulante des communes
+```
+
+Puis, pour les données :
+1. `supabase/reinitialiser.sql` → vide la base ;
+2. `supabase/seed.sql` → recharge le jeu de démonstration (ville voulue) ;
+3. `src/lib/seed.js` → à adapter si tu veux changer les fiches de démo.
+
+---
+
+## 📥 Ajouter la colonne `source` (bases déjà installées)
+
+Si ta base a été créée **avant** l'ajout de l'import d'annonces, exécute **une fois** :
+
+`supabase/ajouter-source.sql` (ou colle :)
+
+```sql
+alter table public.artisans add column if not exists source text;
+```
+
+Cette colonne sert à afficher d'où vient une fiche importée (*Google Maps*, *Facebook*…).
+Pour importer des annonces en masse, voir **`IMPORT-ANNONCES.md`**.
 
 ---
 

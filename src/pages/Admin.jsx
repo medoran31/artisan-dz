@@ -4,12 +4,13 @@ import Avatar from '../components/Avatar'
 import ArtisanForm from '../components/ArtisanForm'
 import { Stars } from '../components/StarRating'
 import { useToast } from '../components/Toast'
-import { metierInfo } from '../lib/constants'
+import { metierInfo, METIERS } from '../lib/constants'
 import {
   ADMIN_LOCAL_ONLY,
   adminCreateArtisan,
   adminDeleteArtisan,
   adminDeleteReview,
+  adminImportArtisans,
   adminLoadAll,
   adminSetReviewStatus,
   adminSetVerified,
@@ -127,6 +128,154 @@ function LoginScreen({ email, setEmail, password, setPassword, onSubmit, signing
 /* Lignes de listes                                                    */
 /* ------------------------------------------------------------------ */
 
+/* ------------------------------------------------------------------ */
+/* Import en masse d'annonces publiques                                */
+/* ------------------------------------------------------------------ */
+
+// « électricien » -> « electricien », « maçon » -> « macon », etc.
+const stripAccents = (s) =>
+  String(s || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+
+const METIER_ALIASES = {
+  plombier: 'plombier',
+  plombiers: 'plombier',
+  plomberie: 'plombier',
+  electricien: 'electricien',
+  electriciens: 'electricien',
+  electricite: 'electricien',
+  elec: 'electricien',
+  peintre: 'peintre',
+  peintres: 'peintre',
+  peinture: 'peintre',
+  macon: 'macon',
+  macons: 'macon',
+  maconnerie: 'macon',
+}
+
+/**
+ * Transforme un texte collé en liste de fiches.
+ * Format : Nom | Téléphone | Métier | Commune | Quartiers (quartiers facultatif)
+ * Séparateur accepté : | ; ou tabulation. Les lignes vides ou #... sont ignorées.
+ */
+function parseImportText(text) {
+  const rows = []
+  const errors = []
+  String(text || '')
+    .split(/\r?\n/)
+    .forEach((raw, index) => {
+      const line = raw.trim()
+      if (!line || line.startsWith('#')) return
+      const parts = line.split(/\s*[|;\t]\s*/).map((s) => s.trim())
+      const [full_name, phone, metier, commune, quartiers] = parts
+      if (!full_name || !phone || !metier || !commune) {
+        errors.push({ line: index + 1, why: 'il manque un champ (nom | téléphone | métier | commune)' })
+        return
+      }
+      const m = METIER_ALIASES[stripAccents(metier)]
+      if (!m) {
+        errors.push({ line: index + 1, why: `métier non reconnu « ${metier} »` })
+        return
+      }
+      if (String(phone).replace(/\D/g, '').length < 9) {
+        errors.push({ line: index + 1, why: `téléphone incomplet « ${phone} »` })
+        return
+      }
+      rows.push({ full_name, phone, metier: m, commune, quartiers: quartiers || '' })
+    })
+  return { rows, errors }
+}
+
+const IMPORT_EXAMPLE = `Karim Benali | 0550 12 34 56 | plombier | Bir El Djir | Canastel, USTO
+Mourad Haddad | 0550 65 43 21 | électricien | Oran | Medina Jdida
+# Les lignes comme celle-ci sont ignorées`
+
+function ImportPanel({ onImport, busy }) {
+  const [text, setText] = useState('')
+  const [source, setSource] = useState('Annonce publique')
+
+  const { rows, errors } = useMemo(() => parseImportText(text), [text])
+
+  return (
+    <div className="panel" style={{ marginTop: 16 }}>
+      <div className="results-head">
+        <b>📥 Import rapide d'annonces</b>
+        <span className="small muted">
+          Une fiche par ligne. Tout arrive marqué « 📄 Non vérifiée » — jamais de badge ✅.
+        </span>
+      </div>
+
+      <div className="field">
+        <label htmlFor="imp-source">Source affichée sur les fiches</label>
+        <input
+          id="imp-source"
+          value={source}
+          onChange={(e) => setSource(e.target.value)}
+          placeholder="ex : Google Maps, Facebook, Annonce publique"
+        />
+      </div>
+
+      <div className="field">
+        <label htmlFor="imp-text">Liste des artisans</label>
+        <textarea
+          id="imp-text"
+          rows={10}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          placeholder={IMPORT_EXAMPLE}
+          style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: 13 }}
+        />
+      </div>
+
+      <p className="small muted" style={{ lineHeight: 1.6 }}>
+        Format : <code>Nom | Téléphone | Métier | Commune | Quartiers</code> — séparateur{' '}
+        <code>|</code>, <code>;</code> ou tabulation. Métiers acceptés :{' '}
+        {METIERS.map((m) => m.label).join(', ')}.
+      </p>
+
+      {text.trim() && (
+        <p className="small" style={{ marginTop: 8 }}>
+          <b>{rows.length}</b> fiche{rows.length > 1 ? 's' : ''} prête{rows.length > 1 ? 's' : ''} à
+          importer
+          {errors.length ? (
+            <>
+              {' '}
+              · <span style={{ color: '#b42318' }}>{errors.length} ligne(s) ignorée(s)</span>
+            </>
+          ) : null}
+        </p>
+      )}
+
+      {errors.length > 0 && (
+        <ul className="small" style={{ marginTop: 6, paddingLeft: 18, color: '#b42318' }}>
+          {errors.slice(0, 5).map((e) => (
+            <li key={e.line}>
+              Ligne {e.line} : {e.why}
+            </li>
+          ))}
+          {errors.length > 5 && <li>… et {errors.length - 5} autre(s)</li>}
+        </ul>
+      )}
+
+      <div style={{ marginTop: 14, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        <button className="btn btn--primary" disabled={busy || !rows.length} onClick={() => onImport(rows, source)}>
+          {busy ? '…' : `📥 Importer ${rows.length || ''} fiche${rows.length > 1 ? 's' : ''}`}
+        </button>
+        <button className="btn btn--ghost" disabled={busy || !text} onClick={() => setText('')}>
+          Vider
+        </button>
+      </div>
+
+      <p className="small muted" style={{ marginTop: 12 }}>
+        ⚠️ N'importe que des annonces <b>publiques</b>, et vérifie le numéro avant d'accorder le
+        badge ✅.
+      </p>
+    </div>
+  )
+}
+
 function ArtisanRow({ artisan, busy, onVerify, onUnverify, onDelete }) {
   const info = metierInfo(artisan.metier)
   return (
@@ -153,6 +302,7 @@ function ArtisanRow({ artisan, busy, onVerify, onUnverify, onDelete }) {
           {artisan.price_from ? ` · dès ${artisan.price_from} DA` : ''}
           {` · ${artisan.rating_count || 0} avis`}
           {artisan.created_at ? ` · inscrit le ${fmtDate(artisan.created_at)}` : ''}
+          {artisan.source ? ` · source : ${artisan.source}` : ''}
         </div>
 
         {artisan.bio ? (
@@ -359,6 +509,21 @@ function Dashboard({ session, onSignOut }) {
     }
   }
 
+  // Import en masse d'annonces publiques (fiches non vérifiées).
+  const handleImport = async (rows, source) => {
+    setBusy('import')
+    try {
+      const { inserted } = await adminImportArtisans(rows.map((r) => ({ ...r, source })))
+      toast.success(`${inserted} fiche(s) importée(s) — en attente de vérification.`)
+      await load()
+      setTab('pending')
+    } catch (e) {
+      toast.error(e?.message || 'Import impossible')
+    } finally {
+      setBusy(null)
+    }
+  }
+
   return (
     <div className="container" style={{ paddingTop: 20 }}>
       <div className="admin-head">
@@ -378,6 +543,12 @@ function Dashboard({ session, onSignOut }) {
             onClick={() => setTab(tab === 'add' ? 'pending' : 'add')}
           >
             {tab === 'add' ? '✕ Fermer' : '➕ Ajouter un artisan'}
+          </button>
+          <button
+            className={`btn btn--sm ${tab === 'import' ? 'btn--primary' : 'btn--outline'}`}
+            onClick={() => setTab(tab === 'import' ? 'pending' : 'import')}
+          >
+            {tab === 'import' ? '✕ Fermer' : '📥 Import rapide'}
           </button>
           <button className="btn btn--outline btn--sm" onClick={load} disabled={loading}>
             ↻ Rafraîchir
@@ -431,6 +602,8 @@ function Dashboard({ session, onSignOut }) {
               <ArtisanForm admin busy={busy === 'new'} onSubmit={handleCreate} />
             </>
           )}
+
+          {tab === 'import' && <ImportPanel onImport={handleImport} busy={busy === 'import'} />}
 
           {tab === 'pending' && (
             <>
