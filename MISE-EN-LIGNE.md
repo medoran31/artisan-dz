@@ -163,6 +163,37 @@ npm run build
 
 Tu obtiens `https://ton-projet.vercel.app`. Chaque `git push` redéploiera automatiquement.
 
+> ⚠️ **Le piège n°1 de Vercel (offre gratuite)** — tes déploiements apparaissent en
+> **`Blocked`** au lieu de `Ready`, et le site ne se met jamais à jour.
+>
+> **Pourquoi** : sur l'offre gratuite, Vercel refuse un déploiement si **l'auteur du commit**
+> (l'email inscrit dans Git) n'est pas reconnu comme **toi** (le propriétaire du compte
+> Vercel). Un email inventé, ou un email différent de celui de ton compte GitHub, suffit
+> à tout bloquer.
+>
+> **Vérifier l'auteur de tes commits** :
+> ```bash
+> git config user.email      # doit être un email de TON compte GitHub
+> ```
+>
+> **Corriger** (puis pousser un nouveau commit) :
+> ```bash
+> git config user.name "ton-utilisateur-github"
+> git config user.email "ton-email-verifie@gmail.com"
+> # ou, pour ne pas exposer son email :
+> # git config user.email "TON-ID+ton-utilisateur@users.noreply.github.com"
+> git commit --allow-empty -m "Chore: auteur git correct"
+> git push
+> ```
+>
+> **Deux autres conditions** :
+> - Ton compte Vercel doit être **relié à GitHub** : Vercel → *Settings* → *Authentication*
+>   → **GitHub** connecté.
+> - Un dépôt **public** n'a pas cette restriction (la collaboration est libre en open source).
+>
+> **Solution immédiate** (sans rien corriger) : Vercel → *Deployments* → clique sur le
+> déploiement bloqué → **⋯ → Redeploy**.
+
 ---
 
 ## 🅳 Partie D — Ton compte administrateur
